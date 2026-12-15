@@ -42,10 +42,10 @@
       "aboutP3": "Vielschichtige Bildräume entstehen durch pastosen Farbauftrag, Übermalungen, strukturelle Verwerfungen und feine Ausarbeitungen. Der malerische Prozess bewegt sich zwischen kraftvoller Geste und bewusstem Zurücknehmen, zwischen Verdichtung und Reduktion.",
       "aboutP4": "Weitz begreift die Leinwand als Resonanzraum, in dem emotionale Prozesse, Spannungen und Transformation sichtbar werden. Nicht die Schönheit allein, sondern die Authentizität des Ausdrucks bestimmt sein künstlerisches Schaffen.",
       "aboutQuote": "Alles beginnt mit einem Gefühl.",
-      "aboutQuoteLink": "» Biografie & Werdegang",
+      "aboutQuoteLink": "» Biografie",
       "aboutAtelierLink": "» Einblicke & Atelierbesuche",
       "aboutCommissionsLink": "» Auftragsarbeiten & internationale Projekte",
-      "pathTitle": "Werdegang",
+      "pathTitle": "Künstlerischer Werdegang",
       "exhibitionsKicker": "Ausstellungen",
       "exhibitionsTitle": "Ausstellungen",
       "newsletterKicker": "Atelier-Post",
@@ -107,7 +107,7 @@
       "aboutQuoteLink": "» Biography & Journey",
       "aboutAtelierLink": "» Studio Insights & Visits",
       "aboutCommissionsLink": "» Commissions & international projects",
-      "pathTitle": "Path",
+      "pathTitle": "Artistic Career",
       "exhibitionsKicker": "Exhibitions",
       "exhibitionsTitle": "Exhibitions",
       "newsletterKicker": "Studio News",
@@ -184,24 +184,29 @@
   ],
   "path": [
     {
-      "year": "seit 2024",
-      "de": "Freischaffender Künstler, Schwerpunkt Malerei",
-      "en": "Freelance artist, focus on painting"
+      "year": "2026",
+      "de": "Professionalisierung, Ausstellungen und internationaler Arbeitsaufenthalt in London.",
+      "en": "Professional development, exhibitions and an international work placement in London."
+    },
+    {
+      "year": "2024 - 2025",
+      "de": "Künstlerische Neuausrichtung und Entwicklung des Synthetischen Expressionismus",
+      "en": "Artistic reorientation and the development of Synthetic Expressionism"
     },
     {
       "year": "seit 2010",
-      "de": "Studium der sweet medicines, Sundance Path, Arizona — Übersetzung alten Heilwissens in die Kunst",
-      "en": "Study of sweet medicines, Sundance Path, Arizona — bringing old healing knowledge into the work"
+      "de": "Vertiefung der Sweet-Medicine-Philosophie als Einfluss auf die künstlerische Haltung.",
+      "en": "A deeper exploration of the Sweet Medicine philosophy as an influence on artistic approach."
     },
     {
       "year": "2009–2020",
-      "de": "Vermittlung künstlerischer Praxis — Tätigkeit als Kunstlehrer, Theaterpädagoge, Bogenschießlehrer Lehrer GS/HS",
-      "en": "Teaching artistic practice — working as an art teacher, theatre educator, archery instructor and primary/secondary school teacher"
+      "de": "Kunstvermittlung und pädagogische Tätigkeit.",
+      "en": "Art education and teaching."
     },
     {
       "year": "2008–2011",
-      "de": "Ausbildung zum Theaterpädagogen, Spiel-Raum Freiburg (Tanz, Theater, Performance)",
-      "en": "Theatre pedagogy training, Spiel-Raum Freiburg (dance, theatre, performance)"
+      "de": "Ausbildung zum theaterpädagogischen Spielleiter.",
+      "en": "Training as a theatre education facilitator."
     },
     {
       "year": "2001–2007",
@@ -210,8 +215,13 @@
     },
     {
       "year": "1997–1999",
-      "de": "FOS für Gestaltung & Kommunikations-Design, Augsburg",
+      "de": "Fachoberschule für Gestaltung & Kommunikations-Design, Augsburg",
       "en": "College of design & communication, Augsburg"
+    },
+    {
+      "year": "1995",
+      "de": "Beginn des künstlerischen Schaffens.",
+      "en": "The start of his artistic career."
     }
   ],
   "places": [
