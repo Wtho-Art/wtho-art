@@ -177,8 +177,8 @@
     .about-grid, .contact-grid { display: grid; gap: 3rem; }
     .about-grid > div, .contact-grid > div { min-width: 0; }
     blockquote { margin: 2.5rem 0 0; padding-left: 1.25rem; border-left: 2px solid var(--rupture); font-family: var(--display); font-style: italic; font-size: 1.5rem; color: var(--accent); line-height: 1.3; }
-    a.quote-link { display: block; margin: 2.5rem 0 0 1.25rem; font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.55; color: var(--muted); text-decoration: underline; text-underline-offset: .22em; }
-    a.quote-link + a.quote-link { margin-top: .45rem; }
+    a.quote-link { display: block; margin: var(--profile-gap) 0 0 1.25rem; font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.55; color: var(--muted); text-decoration: underline; text-underline-offset: .22em; }
+    a.quote-link + a.quote-link { margin-top: .75rem; }
     a.footer-credit { text-decoration: underline; text-underline-offset: .22em; }
     .atelier { width: 100%; min-height: 20rem; object-fit: cover; }
     a.about-photo { display: block; position: relative; }
@@ -188,10 +188,12 @@
     .ex-list { margin-top: 3.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0; list-style: none; }
     .ex-list li { padding: 2rem 0; border-bottom: 1px solid var(--border); }
     .ex-list li:last-child { border-bottom: 0; }
-    #atelier > .section { padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
-    .download-band > .section { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+    #atelier, .download-band { --profile-gap: clamp(3rem, 5vw, 4.5rem); }
+    #atelier h3 { margin-top: calc(var(--profile-gap) + 1.5rem); font-size: 1.875rem; }
+    #atelier > .section { padding-bottom: var(--profile-gap); }
+    .download-band > .section { padding-top: var(--profile-gap); }
     #downloads { scroll-margin-top: 9rem; margin-top: 0; font-size: 1.875rem; }
-    .downloads { margin-top: 1.5rem; }
+    #path, .downloads { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
     .ex-list.downloads li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: 1rem 0; }
     .downloads span { color: var(--muted); font-size: .875rem; }
     .downloads a { display: inline-block; padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; }
@@ -359,7 +361,7 @@
           <a class="about-photo hide-desk" href="images/portrait/">
             <img class="atelier about-portrait-mobile" src="images/portrait/portrait.jpg" alt="Thorsten Weitz" />
           </a>
-          <h3 data-i="pathTitle" style="margin-top:6rem;font-size:1.875rem">Werdegang</h3>
+          <h3 data-i="pathTitle">Werdegang</h3>
           <ol class="ex-list" id="path"></ol>
         </div>
         <div class="about-photos">
