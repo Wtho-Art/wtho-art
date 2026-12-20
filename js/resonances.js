@@ -31,8 +31,8 @@ dialog.innerHTML = `
   </div>
   <h2 id="res-heading" data-res="heading"></h2>
   <p data-res="prompt"></p>
-  <p class="res-note" data-res="demo"></p>
   <form method="dialog" autocomplete="off">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
     <label><b data-res="work"></b><input id="res-work" maxlength="180"></label>
     <label><b data-res="heading"></b><textarea id="res-text" required maxlength="3000" rows="4"></textarea></label>
     <label><b data-res="name"></b><input id="res-name" maxlength="100"></label>
@@ -42,7 +42,9 @@ dialog.innerHTML = `
       <label><input type="radio" name="scope" value="anonymous"><b data-res="anonymous"></b></label>
       <label><input type="radio" name="scope" value="named"><b data-res="named"></b></label>
     </fieldset>
-    <a href="/datenschutz/" target="_blank" rel="noopener" data-res="privacy"></a>
+    <p class="res-note" data-res="notice"></p>
+    <p role="alert" hidden data-res="failed"></p>
+    <a href="/datenschutz/#resonanzen" target="_blank" rel="noopener" data-res="privacy"></a>
     <button class="res-trigger" data-res="send"></button>
   </form>
   <p role="status" hidden data-res="thanks"></p>`;
@@ -59,8 +61,9 @@ const copy = {
     placeholder: "Auch anonym möglich", permission: "Darf deine Resonanz veröffentlicht werden?",
     private: "Nein, nur für den Künstler.", anonymous: "Ja, anonym.", named: "Ja, mit meinem angegebenen Namen.",
     privacy: "Datenschutzhinweise ↗", send: "Resonanz senden", close: "Schließen",
-    demo: "Interaktiver Entwurf · Deine Angaben werden weder verschickt noch gespeichert.",
-    thanks: "Vielen Dank für deine Resonanz. Dies war eine Vorschau.", missing: "Bitte fülle dieses Feld aus."
+    notice: "Deine Nachricht geht über Formspree an info@wtho.art. Nur mit deiner Erlaubnis und nach persönlicher Prüfung kann sie auf dieser Website erscheinen.",
+    sending: "Wird gesendet …", failed: "Versand nicht bestätigt. Bitte versuche es später erneut oder schreibe an info@wtho.art.",
+    thanks: "Vielen Dank für deine Resonanz.", missing: "Bitte fülle dieses Feld aus."
   },
   en: {
     anon: "Anonymous", section: "Resonances", opening: "Art does not end on the canvas.",
@@ -71,12 +74,15 @@ const copy = {
     thoughts: "Your thoughts and feelings …", name: "Name (optional)",
     placeholder: "You can stay anonymous", permission: "May your response be published?",
     private: "No, for the artist only.", anonymous: "Yes, anonymously.", named: "Yes, with the name I provided.",
-    privacy: "Privacy notice (in German) ↗", send: "Send response", close: "Close",
-    demo: "Interactive preview · Your response will not be sent or saved.",
-    thanks: "Thank you for sharing your response. This was a preview.", missing: "Please fill in this field."
+    privacy: "Privacy notice ↗", send: "Send response", close: "Close",
+    notice: "Formspree forwards your message to info@wtho.art. It may appear on this website only with your permission and after personal review.",
+    sending: "Sending …", failed: "Could not confirm submission. Please try again later or email info@wtho.art.",
+    thanks: "Thank you for sharing your response.", missing: "Please fill in this field."
   }
 };
 const form = dialog.querySelector("form");
+const submit = form.querySelector("button");
+const failure = form.querySelector('[role="alert"]');
 const status = dialog.querySelector('[role="status"]');
 const work = dialog.querySelector("#res-work");
 const response = dialog.querySelector("#res-text");
@@ -113,17 +119,62 @@ trigger.addEventListener("click", () => {
 });
 close.onclick = () => dialog.close();
 dialog.onclose = () => {
+  failure.hidden = true;
   form.reset();
   form.hidden = false;
   status.hidden = true;
   validate();
 };
 form.addEventListener("input", validate);
-form.addEventListener("submit", event => {
+dialog.addEventListener("cancel", event => {
+  if (submit.disabled) event.preventDefault();
+});
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  form.hidden = true;
-  status.hidden = false;
-  close.focus();
+  if (submit.disabled) return;
+  validate();
+  if (!form.reportValidity()) return;
+  const scope = form.elements.scope.value;
+  const payload = {
+    subject: "WTHO.ART – Resonanz",
+    work: work.value.trim(),
+    message: response.value.trim(),
+    name: name.value.trim(),
+    permission: copy.de[scope],
+    language: dialog.lang,
+    _gotcha: form.elements._gotcha.value
+  };
+  failure.hidden = true;
+  const controls = dialog.querySelectorAll("button, input, textarea");
+  controls.forEach(control => control.disabled = true);
+  submit.dataset.res = "sending";
+  submit.textContent = copy[dialog.lang].sending;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const result = await fetch("https://formspree.io/f/xjyvwojq", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams(payload),
+      signal: controller.signal,
+      redirect: "error"
+    });
+    if (!result.ok || payload._gotcha) throw new Error();
+    const receipt = await result.json();
+    if (receipt.ok === false || receipt.error || receipt.errors?.length) throw new Error();
+    form.reset();
+    form.hidden = true;
+    status.hidden = false;
+  } catch {
+    failure.hidden = false;
+  } finally {
+    clearTimeout(timer);
+    controls.forEach(control => control.disabled = false);
+    submit.dataset.res = "send";
+    submit.textContent = copy[dialog.lang].send;
+    if (form.hidden) close.focus();
+    else failure.scrollIntoView({block: "nearest"});
+  }
 });
 
 // Only manually approved excerpts belong in this public file.
