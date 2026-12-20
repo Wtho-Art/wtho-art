@@ -243,10 +243,20 @@ def create_app(site_root: Path, auth_dir: Path, preview_origin: str = "http://12
                 content.sync_homepage_identity(root, site)
             except content.ContentError as exc:
                 flash(str(exc), "error")
-                return render_template("texts.html", site=site, groups=content.copy_groups(site)), 400
+                return render_template(
+                    "texts.html",
+                    site=site,
+                    groups=content.copy_groups(site),
+                    colors=content.color_fields(site),
+                ), 400
             flash("Texte gespeichert. Noch nicht veröffentlicht.")
             return redirect(url_for("texts"))
-        return render_template("texts.html", site=site, groups=content.copy_groups(site))
+        return render_template(
+            "texts.html",
+            site=site,
+            groups=content.copy_groups(site),
+            colors=content.color_fields(site),
+        )
 
     @app.route("/ausstellungen", methods=["GET", "POST"])
     def lists():

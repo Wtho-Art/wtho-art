@@ -65,6 +65,15 @@
     paint();
   });
 
+  document.querySelectorAll("[data-color-picker]").forEach(function (picker) {
+    var hex = document.querySelector('[data-color-hex="' + picker.getAttribute("data-color-picker") + '"]');
+    if (!hex) return;
+    picker.addEventListener("input", function () { hex.value = picker.value; });
+    hex.addEventListener("input", function () {
+      if (/^#[0-9a-fA-F]{6}$/.test(hex.value)) picker.value = hex.value;
+    });
+  });
+
   document.querySelectorAll("[data-preview]").forEach(function (field) {
     var out = document.querySelector('[data-preview-out="' + field.getAttribute("data-preview") + '"]');
     if (!out) return;

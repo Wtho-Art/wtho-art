@@ -10,19 +10,58 @@
     return cache[url];
   }
 
+  const DEFAULT_COLORS = { color1: "#b54432", color2: "#8a5a2b", color3: "#2c4a3e" };
+
+  function normalizeBreaks(text) {
+    return String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\n+/g, "\n");
+  }
+
   function applyItalic(html) {
     return html.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, function (_, lead, body) {
       return lead + "<em>" + body + "</em>";
     });
   }
 
-  function formatInline(text) {
-    const node = document.createElement("div");
-    node.textContent = text || "";
-    const html = node.innerHTML.replace(/\*\*(.+?)\*\*/g, function (_, inner) {
+  function applyBold(html) {
+    return html.replace(/\*\*(.+?)\*\*/g, function (_, inner) {
       return "<strong>" + applyItalic(inner) + "</strong>";
     });
-    return applyItalic(html);
+  }
+
+  function formatInline(text) {
+    const node = document.createElement("div");
+    node.textContent = normalizeBreaks(text);
+    let html = node.innerHTML.replace(/\\color([123])\{([^}]*)\}/g, function (_, slot, inner) {
+      return '<span class="ink' + slot + '">' + applyItalic(applyBold(inner)) + "</span>";
+    });
+    html = applyItalic(applyBold(html));
+    return html.replace(/\n/g, '<span class="para"></span>');
+  }
+
+  function installMarkup(site) {
+    const raw = (site && site.colors) || {};
+    const colors = {};
+    Object.keys(DEFAULT_COLORS).forEach(function (key) {
+      const value = String(raw[key] || "");
+      colors[key] = /^#[0-9a-fA-F]{6}$/.test(value) ? value : DEFAULT_COLORS[key];
+    });
+    let style = document.getElementById("wtho-markup");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "wtho-markup";
+      document.head.appendChild(style);
+    }
+    style.textContent = [
+      ":root {",
+      "--ink1: " + colors.color1 + ";",
+      "--ink2: " + colors.color2 + ";",
+      "--ink3: " + colors.color3 + ";",
+      "}",
+      ".ink1 { color: var(--ink1); }",
+      ".ink2 { color: var(--ink2); }",
+      ".ink3 { color: var(--ink3); }",
+      ".para { display: block; margin-top: 1rem; }"
+    ].join("\n");
   }
 
   function workCover(work) {
@@ -303,6 +342,7 @@
       });
     },
     formatInline: formatInline,
+    installMarkup: installMarkup,
     workCover: workCover,
     heroWork: heroWork,
     galleryCommit: galleryCommit,

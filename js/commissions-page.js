@@ -90,6 +90,7 @@
 
   WthoContent.load("../../data/").then(function (data) {
     site = data.site;
+    WthoContent.installMarkup(site);
     apply();
   }).catch(function (err) {
     console.error(err);

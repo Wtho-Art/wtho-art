@@ -47,6 +47,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; }
 .head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; flex-wrap: wrap; }
 .stack { display: grid; gap: 1rem; }
 .pair { display: grid; gap: 1rem; }
+.color-row { grid-template-columns: 8rem 3.2rem 9rem; align-items: center; }
+.color-row input[type="color"] { width: 3.2rem; height: 2.5rem; padding: .15rem; }
 @media (min-width: 800px) {
   .pair { grid-template-columns: 1fr 1fr; align-items: start; }
 }

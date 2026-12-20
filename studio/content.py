@@ -422,21 +422,58 @@ def _sub_once(pattern: str, repl, text: str, slot: str) -> str:
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITALIC = re.compile(r"(?<!\*)\*(?!\*)([^*]+)\*(?!\*)")
+_COLOR = re.compile(r"\\color([123])\{([^}]*)\}")
+_HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+DEFAULT_COLORS = {"color1": "#b54432", "color2": "#8a5a2b", "color3": "#2c4a3e"}
 
 
 def _apply_italic(value: str) -> str:
     return _ITALIC.sub(r"<em>\1</em>", value)
 
 
+def _apply_bold(value: str) -> str:
+    return _apply_italic(_BOLD.sub(lambda match: "<strong>" + _apply_italic(match.group(1)) + "</strong>", value))
+
+
+def _normalize_breaks(value: str) -> str:
+    value = (value or "").replace("\r\n", "\n").replace("\r", "\n")
+    return re.sub(r"\n+", "\n", value)
+
+
 def _strip_inline(value: str) -> str:
-    text = _BOLD.sub(r"\1", value or "")
+    text = _normalize_breaks(value or "")
+    text = _COLOR.sub(r"\2", text)
+    text = _BOLD.sub(r"\1", text)
     return _ITALIC.sub(r"\1", text)
 
 
 def _format_inline(value: str) -> str:
-    escaped = _esc(value or "")
-    escaped = _BOLD.sub(lambda match: "<strong>" + _apply_italic(match.group(1)) + "</strong>", escaped)
-    return _apply_italic(escaped)
+    escaped = _esc(_normalize_breaks(value))
+
+    def color(match):
+        return f'<span class="ink{match.group(1)}">{_apply_bold(match.group(2))}</span>'
+
+    escaped = _COLOR.sub(color, escaped)
+    escaped = _apply_bold(escaped)
+    return escaped.replace("\n", '<span class="para"></span>')
+
+
+def colors_view(site: dict) -> dict:
+    raw = site.get("colors") if isinstance(site.get("colors"), dict) else {}
+    view = {}
+    for key, default in DEFAULT_COLORS.items():
+        value = str(raw.get(key) or "").strip()
+        view[key] = value if _HEX.fullmatch(value) else default
+    return view
+
+
+def color_fields(site: dict) -> list[dict]:
+    view = colors_view(site)
+    return [
+        {"key": "color1", "label": "Farbe 1", "value": view["color1"]},
+        {"key": "color2", "label": "Farbe 2", "value": view["color2"]},
+        {"key": "color3", "label": "Farbe 3", "value": view["color3"]},
+    ]
 
 
 def _replace_id_text(html: str, element_id: str, value: str) -> str:
@@ -1298,6 +1335,14 @@ def apply_copy(site: dict, form) -> None:
         raise ContentError("Instagram muss mit https:// beginnen.")
     site["contactEmail"] = email
     site["instagram"] = instagram
+    if any(key in form for key in DEFAULT_COLORS):
+        colors = {}
+        for key in DEFAULT_COLORS:
+            value = form.get(key, "").strip()
+            if not _HEX.fullmatch(value):
+                raise ContentError("Jede Farbe braucht sechs Hex-Zeichen, zum Beispiel #b54432.")
+            colors[key] = value.lower()
+        site["colors"] = colors
 
 
 def _rows(form, prefix: str) -> list[dict]:

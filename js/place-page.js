@@ -53,6 +53,7 @@
 
   WthoContent.load("../../data/").then((data) => {
     site = data.site;
+    WthoContent.installMarkup(site);
     place = (data.site.places || []).find((item) => item.id === id);
     if (!place) {
       document.getElementById("title").textContent = "Not found";

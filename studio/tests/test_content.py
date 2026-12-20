@@ -2,6 +2,8 @@ import json
 import shutil
 from pathlib import Path
 
+import pytest
+
 import content
 
 REPO = Path(__file__).resolve().parents[2]
@@ -53,7 +55,7 @@ def test_render_keeps_statement_line_breaks():
     work["statement"]["de"] = "Erste Zeile.\r\n\r\nZweite Zeile."
     html = content.render_work_html(donor, work)
     assert ".statement { margin-top: 1.5rem; font-size: 1.0625rem; white-space: pre-wrap; }" in html
-    assert "Erste Zeile.\r\n\r\nZweite Zeile." in html
+    assert 'Erste Zeile.<span class="para"></span>Zweite Zeile.' in html
 
 
 def test_rejects_path_escape():
@@ -171,6 +173,32 @@ def test_format_inline_bold_and_escape():
     assert content._format_inline("geboren *1978") == "geboren *1978"
     assert content._strip_inline("**Hallo** Welt") == "Hallo Welt"
     assert content._strip_inline("**Fett** *kursiv* *1978") == "Fett kursiv *1978"
+    assert content._format_inline("A\nB") == 'A<span class="para"></span>B'
+    assert content._format_inline("A\r\n\r\nB") == 'A<span class="para"></span>B'
+    assert content._format_inline("\\color1{**Hi**}") == '<span class="ink1"><strong>Hi</strong></span>'
+    assert content._format_inline("\\color1{<b>}") == '<span class="ink1">&lt;b&gt;</span>'
+    assert content._format_inline("\\color1{kein Ende") == "\\color1{kein Ende"
+    assert content._strip_inline("\\color2{Hallo}") == "Hallo"
+
+
+def test_colors_reject_bad_hex():
+    site = {
+        "contactEmail": "a@b.c",
+        "instagram": "https://instagram.com/x",
+        "copy": {"de": {}, "en": {}},
+    }
+    form = {
+        "contactEmail": "a@b.c",
+        "instagram": "https://instagram.com/x",
+        "color1": "red",
+        "color2": "#8a5a2b",
+        "color3": "#2c4a3e",
+    }
+    with pytest.raises(content.ContentError):
+        content.apply_copy(site, form)
+    form["color1"] = "#B54432"
+    content.apply_copy(site, form)
+    assert site["colors"] == {"color1": "#b54432", "color2": "#8a5a2b", "color3": "#2c4a3e"}
 
 
 def test_render_place_statement_bold():

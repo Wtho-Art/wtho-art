@@ -575,13 +575,13 @@
 
     function renderExhibits() {
       document.getElementById("exhibits").innerHTML = exhibits.map((e) =>
-        `<li><span class="year">${e.year}</span><p class="muted" style="margin:0">${e[lang]}</p></li>`
+        `<li><span class="year">${e.year}</span><p class="muted" style="margin:0">${WthoContent.formatInline(e[lang] || "")}</p></li>`
       ).join("");
     }
 
     function renderPath() {
       document.getElementById("path").innerHTML = path.map((e) =>
-        `<li><span class="year">${e.year}</span><p class="muted" style="margin:0">${e[lang]}</p></li>`
+        `<li><span class="year">${e.year}</span><p class="muted" style="margin:0">${WthoContent.formatInline(e[lang] || "")}</p></li>`
       ).join("");
     }
 
@@ -638,6 +638,7 @@
       works = data.works;
       exhibits = data.site.exhibits;
       path = data.site.path;
+      WthoContent.installMarkup(site);
       applyLang();
 
       const params = new URLSearchParams(window.location.search);

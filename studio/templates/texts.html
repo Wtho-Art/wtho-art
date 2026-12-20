@@ -4,10 +4,20 @@
   <p class="kicker">Startseite</p>
   <h1>Texte</h1>
   <p class="lead">Deutsch und Englisch stehen nebeneinander. Die Seite schaltet die Sprache im Browser um.</p>
-  <p class="meta">Fett mit **Text**, kursiv mit *Text*.</p>
+  <p class="meta">Fett mit **Text**, kursiv mit *Text*. Enter beginnt einen neuen Absatz. Farbe mit \color1{Text}, \color2{Text}, \color3{Text}.</p>
   <form method="post" class="stack">
     <input type="hidden" name="csrf" value="{{ csrf }}">
     <div class="bar"><button type="submit">Texte speichern</button></div>
+    <section>
+      <h2>Farben</h2>
+      <p class="lead">Drei Sonderfarben. Der übrige Text behält die Farbe der Seite.</p>
+      {% for slot in colors %}
+        <label class="color-row">{{ slot.label }}
+          <input type="color" value="{{ slot.value }}" data-color-picker="{{ slot.key }}" aria-label="{{ slot.label }} wählen">
+          <input name="{{ slot.key }}" value="{{ slot.value }}" data-color-hex="{{ slot.key }}" pattern="#[0-9a-fA-F]{6}" required>
+        </label>
+      {% endfor %}
+    </section>
     <section>
       <h2>Kontakt</h2>
       <div class="pair">
