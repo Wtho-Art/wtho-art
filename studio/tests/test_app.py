@@ -74,7 +74,8 @@ def test_place_page_saves_text(tmp_path):
     page = client.get("/bilder/portrait")
     assert page.status_code == 200
     html = page.get_data(as_text=True)
-    assert "Thorsten Weitz (*1978)" in html
+    assert "**Thorsten Weitz**" in html
+    assert "*1978" in html
     response = client.post(
         "/bilder/portrait",
         data={

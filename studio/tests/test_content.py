@@ -165,7 +165,12 @@ def _place_root(tmp_path, images):
 def test_format_inline_bold_and_escape():
     assert content._format_inline("**Hallo**") == "<strong>Hallo</strong>"
     assert content._format_inline("A <b> & **B**") == "A &lt;b&gt; &amp; <strong>B</strong>"
+    assert content._format_inline("*kursiv*") == "<em>kursiv</em>"
+    assert content._format_inline("**Fett** und *kursiv*") == "<strong>Fett</strong> und <em>kursiv</em>"
+    assert content._format_inline("**Fett *und* kursiv**") == "<strong>Fett <em>und</em> kursiv</strong>"
+    assert content._format_inline("geboren *1978") == "geboren *1978"
     assert content._strip_inline("**Hallo** Welt") == "Hallo Welt"
+    assert content._strip_inline("**Fett** *kursiv* *1978") == "Fett kursiv *1978"
 
 
 def test_render_place_statement_bold():

@@ -10,10 +10,19 @@
     return cache[url];
   }
 
+  function applyItalic(html) {
+    return html.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, function (_, lead, body) {
+      return lead + "<em>" + body + "</em>";
+    });
+  }
+
   function formatInline(text) {
     const node = document.createElement("div");
     node.textContent = text || "";
-    return node.innerHTML.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const html = node.innerHTML.replace(/\*\*(.+?)\*\*/g, function (_, inner) {
+      return "<strong>" + applyItalic(inner) + "</strong>";
+    });
+    return applyItalic(html);
   }
 
   function workCover(work) {

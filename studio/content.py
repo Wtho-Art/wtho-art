@@ -421,14 +421,22 @@ def _sub_once(pattern: str, repl, text: str, slot: str) -> str:
 
 
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITALIC = re.compile(r"(?<!\*)\*(?!\*)([^*]+)\*(?!\*)")
+
+
+def _apply_italic(value: str) -> str:
+    return _ITALIC.sub(r"<em>\1</em>", value)
 
 
 def _strip_inline(value: str) -> str:
-    return _BOLD.sub(r"\1", value or "")
+    text = _BOLD.sub(r"\1", value or "")
+    return _ITALIC.sub(r"\1", text)
 
 
 def _format_inline(value: str) -> str:
-    return _BOLD.sub(r"<strong>\1</strong>", _esc(value or ""))
+    escaped = _esc(value or "")
+    escaped = _BOLD.sub(lambda match: "<strong>" + _apply_italic(match.group(1)) + "</strong>", escaped)
+    return _apply_italic(escaped)
 
 
 def _replace_id_text(html: str, element_id: str, value: str) -> str:
