@@ -188,6 +188,12 @@
     .ex-list { margin-top: 3.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0; list-style: none; }
     .ex-list li { padding: 2rem 0; border-bottom: 1px solid var(--border); }
     .ex-list li:last-child { border-bottom: 0; }
+    #downloads { scroll-margin-top: 6rem; margin-top: 4rem; font-size: 1.875rem; }
+    .downloads { margin-top: 1.5rem; }
+    .ex-list.downloads li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: 1rem 0; }
+    .downloads span { color: var(--muted); font-size: .875rem; }
+    .downloads a { display: inline-block; padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; }
+    .downloads a:hover, .downloads a:focus-visible { color: var(--accent); }
     .year { font-family: var(--display); font-size: 1.5rem; color: var(--accent); }
     form { display: grid; gap: 1.25rem; }
     label span { display: block; margin-bottom: .5rem; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--subtle); }
@@ -353,6 +359,23 @@
           </a>
           <h3 data-i="pathTitle" style="margin-top:6rem;font-size:1.875rem">Werdegang</h3>
           <ol class="ex-list" id="path"></ol>
+          <h3 id="downloads">Artist Downloads</h3>
+          <ul class="ex-list downloads" aria-labelledby="downloads">
+            <li>Artist CV
+              <span>
+                <a href="downloads/WTHO_ART_CV_DE.pdf" target="_blank" rel="noopener" hreflang="de" lang="de" aria-label="Artist CV – Deutsch (PDF)">Deutsch</a> /
+                <a href="downloads/WTHO_ART_CV_EN.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Artist CV – English (PDF)">English</a>
+              </span>
+            </li>
+            <li>Artist Statement
+              <span>
+                <a href="downloads/WTHO_ART_Statement_DE.pdf" target="_blank" rel="noopener" hreflang="de" lang="de" aria-label="Artist Statement – Deutsch (PDF)">Deutsch</a> /
+                <a href="downloads/WTHO_ART_Statement_EN.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Artist Statement – English (PDF)">English</a>
+              </span>
+            </li>
+            <li>Artist Portfolio <span lang="en">Coming soon</span></li>
+            <li>Artist Dossier <span lang="en">Coming soon</span></li>
+          </ul>
         </div>
         <div class="about-photos">
           <a class="about-photo hide-mobile" href="images/portrait/">
@@ -372,6 +395,9 @@
         <ol class="ex-list" id="exhibits"></ol>
       </div>
     </section>
+
+    <section class="wrap section" id="resonanzen" aria-labelledby="res-title"></section>
+    <script type="module" src="/js/resonances.js"></script>
 
     <section class="band" id="kontakt">
       <div class="wrap section contact-grid">

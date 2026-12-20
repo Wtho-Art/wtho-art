@@ -56,6 +56,7 @@
     }
     renderGallery();
     apply();
+    import("./resonances.js").catch(console.error);
   }).catch((err) => {
     console.error(err);
     document.getElementById("title").textContent = "Could not load work";

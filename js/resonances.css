@@ -1,0 +1,40 @@
+#resonanzen { text-align: center; scroll-margin-top: 5rem; }
+#resonanzen h2 { margin: 1.4rem auto .5rem; font-size: clamp(2rem,4vw,3.5rem); text-wrap: balance; }
+#resonanzen .muted { margin: 1.8rem 0 1rem; }
+.res-trigger {
+  display: block; margin: 1.25rem auto 0; padding: .8rem 1.5rem;
+  font: inherit; font-size: .95rem; color: var(--fg); background: transparent;
+  border: 1px solid var(--muted); border-radius: 2rem; cursor: pointer;
+}
+#inquire + .res-trigger { margin-left: 0; }
+.res-trigger:hover, .res-trigger:focus-visible { background: var(--fg); color: white; }
+body:has(#res-dialog[open]) { overflow: hidden; }
+#res-dialog {
+  box-sizing: border-box; width: min(32rem,94vw); max-height: 92dvh; margin: auto;
+  padding: clamp(1rem,4vw,2rem); background: #fffefa; color: #161412;
+  border: none; overflow: auto; overscroll-behavior: contain; font: 1rem/1.45 var(--sans,system-ui);
+}
+#res-dialog::backdrop { background: rgb(25 22 17 / .45); }
+#res-dialog h2 { font: 400 2.2rem/1.1 var(--display,Georgia); margin: 1rem 0 .4rem; }
+#res-dialog p { margin: .5rem 0; }
+#res-dialog .res-note { background: #f6f3ee; padding: .65rem; font-size: .875rem; margin: 1rem 0; }
+.res-bar { display: flex; align-items: center; font-size: .85rem; letter-spacing: .12em; }
+.res-bar strong { margin-right: auto; }
+.res-bar button { background: transparent; color: inherit; border: none; cursor: pointer; min-width: 2.6rem; height: 2.6rem; }
+.res-bar [aria-pressed=true] { text-decoration: underline; text-underline-offset: .3em; }
+#res-close { font-size: 1.6rem; }
+#res-dialog form:not([hidden]) { display: grid; gap: 1rem; }
+#res-dialog [hidden] { display: none; }
+#res-dialog b, #res-dialog legend, #res-dialog a { font: 400 .93rem/1.5 var(--sans,system-ui); }
+#res-dialog input:not([type=radio]), #res-dialog textarea {
+  box-sizing: border-box; width: 100%; height: auto; margin-top: .3rem; padding: .65rem;
+  background: white; border: 1px solid #aaa49b; color: inherit; font: inherit; resize: vertical;
+}
+#res-dialog fieldset { margin: 0; padding: 0; border: none; min-width: 0; }
+#res-dialog fieldset label { display: flex; gap: .6rem; align-items: center; padding: .35rem 0; cursor: pointer; }
+#res-dialog input[type=radio] { width: 1rem; height: 1rem; flex: none; margin: 0; accent-color: #161412; }
+#res-dialog a { text-decoration: underline; color: inherit; }
+#res-dialog .res-trigger { margin: 0; }
+#resonanzen figure { margin: 3rem auto 0; max-width: 38rem; border-top: 1px solid var(--border); padding-top: 2rem; overflow-wrap: anywhere; }
+#resonanzen blockquote { margin: 0; padding: 0; border: 0; font: italic 1.6rem/1.35 var(--display); white-space: pre-line; }
+#resonanzen figcaption { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
