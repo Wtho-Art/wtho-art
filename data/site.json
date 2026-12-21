@@ -23,13 +23,14 @@
     "de": {
       "skip": "Zum Inhalt",
       "navWorks": "Werke",
-      "navAbout": "Künstler/Ateliers",
+      "navAbout": "Künstler/Atelier",
       "navExhibitions": "Ausstellungen",
+      "navResonances": "Resonanzen",
       "navNewsletter": "Newsletter",
       "navContact": "Kontakt",
       "kicker": "Synthetischer Expressionismus",
       "heroQuote": "Alles beginnt mit einem Gefühl.",
-      "heroLead": "AKTUELL IN LONDON – Commission | Nov./Dez. 2026\r\n\r\n\r\nVom Unbewussten ins Bewusste.\r\nChaos und Ordnung, Wucht und Sanftmut, rohe Energie und Sensibilität – Gegensätze verbinden, ohne sie aufzulösen.",
+      "heroLead": "\\color1{AKTUELL IN LONDON} – Commission | Nov./Dez. 2026\r\n\r\n\r\nVom Unbewussten ins Bewusste.\r\nChaos und Ordnung, Wucht und Sanftmut, rohe Energie und Sensibilität – Gegensätze verbinden, ohne sie aufzulösen.",
       "ctaWorks": "Werke ansehen",
       "ctaContact": "Anfrage",
       "manifestoTitle": "The feeling of…",
@@ -85,13 +86,14 @@
     "en": {
       "skip": "Skip to content",
       "navWorks": "Works",
-      "navAbout": "Artist/Studios",
+      "navAbout": "Artist/Studio",
       "navExhibitions": "Exhibitions",
+      "navResonances": "Resonances",
       "navNewsletter": "Newsletter",
       "navContact": "Contact",
       "kicker": "Synthetic Expressionism",
       "heroQuote": "It all starts with a feeling.",
-      "heroLead": "CURRENTLY IN LONDON – Commission | Nov./Dec. 2026\r\n\r\nFrom the unconscious to the conscious.\r\nChaos and order, force and gentleness, raw energy and sensitivity – bringing opposites together without dissolving them.",
+      "heroLead": "\\color1{CURRENTLY IN LONDON} – Commission | Nov./Dec. 2026\r\n\r\nFrom the unconscious to the conscious.\r\nChaos and order, force and gentleness, raw energy and sensitivity – bringing opposites together without dissolving them.",
       "ctaWorks": "View works",
       "ctaContact": "Inquiry",
       "manifestoTitle": "The feeling of…",
@@ -148,43 +150,78 @@
   "exhibits": [
     {
       "year": "2026",
-      "de": "· ArtLounge Iphofen bei Würzburg (G)\r\n\r\n· \"Stand.punkte\" - [KUN:ST] 2026\r\n   Orangerie Schloss Schwetzingen (G)\r\n\r\n · \"Wie schön\" \r\nGiechburg Scheßlitz bei Bamberg (G)\r\n\r\n · Offenes Atelier, Freiburg im Breisgau (E)\r\n\r\n· SchmuckeDinger Freiburg (E)",
-      "en": "· ArtLounge Iphofen near Würzburg (G)\r\n\r\n· “Stand.punkte” – [KUN:ST] 2026\r\n   Orangery, Schwetzingen Palace (G)\r\n\r\n · “Wie schön”\r\nGiechburg, Scheßlitz near Bamberg (G)\r\n\r\n · Open Studio, Freiburg im Breisgau (E)\r\n\r\n· SchmuckeDinger, Freiburg (E)"
+      "de": "ArtLounge\nIphofen bei Würzburg (G)",
+      "en": "ArtLounge\nIphofen near Würzburg (G)"
+    },
+    {
+      "year": "2026",
+      "de": "Stand.punkte – [KUN:ST] 2026\nOrangerie Schloss Schwetzingen (G)",
+      "en": "Stand.punkte – [KUN:ST] 2026\nOrangery, Schwetzingen Palace (G)"
+    },
+    {
+      "year": "2026",
+      "de": "Wie schön\nGiechburg, Scheßlitz bei Bamberg (G)",
+      "en": "Wie schön\nGiechburg, Scheßlitz near Bamberg (G)"
+    },
+    {
+      "year": "2026",
+      "de": "Offenes Atelier\nFreiburg im Breisgau (E)",
+      "en": "Open Studio\nFreiburg im Breisgau (S)"
+    },
+    {
+      "year": "2026",
+      "de": "SchmuckeDinger\nFreiburg (E)",
+      "en": "SchmuckeDinger\nFreiburg (S)"
     },
     {
       "year": "2025",
-      "de": "· Galerie Art-Raum Freiburg  (G) — mit P. Paataturashvili",
-      "en": "Galerie Art-Raum Freiburg — with P. Paataturashvili"
+      "de": "Galerie Art-Raum\nFreiburg · mit P. Paataturashvili (G)",
+      "en": "Galerie Art-Raum\nFreiburg · with P. Paataturashvili (G)"
     },
     {
       "year": "2024",
-      "de": "· Offenes Atelier, Freiburg (E)",
-      "en": "Open studio, Freiburg"
+      "de": "Offenes Atelier\nFreiburg (E)",
+      "en": "Open Studio\nFreiburg (S)"
     },
     {
       "year": "2013",
-      "de": "· Café Ell, Sankt Blasien „Zwei Welten“ (E)\r\n· Bürgeramt Freiburg (E)",
-      "en": "Café Ell, Sankt Blasien “Zwei Welten” · Bürgeramt Freiburg"
+      "de": "Zwei Welten\nCafé Ell, Sankt Blasien (E)",
+      "en": "Zwei Welten\nCafé Ell, Sankt Blasien (S)"
+    },
+    {
+      "year": "2013",
+      "de": "Bürgeramt\nFreiburg (E)",
+      "en": "Bürgeramt\nFreiburg (S)"
     },
     {
       "year": "2009",
-      "de": "· Item Kunst Ulm — 2. Platz „Stille in Bewegung“  (G)\r\n· Kunstetage Freiburg bei B. Lafrenz (E)",
-      "en": "Item Kunst Ulm — 2nd prize “Stille in Bewegung” · Kunstetage Freiburg, Bernd Lafrenz"
+      "de": "Stille in Bewegung\nItem Kunst, Ulm · 2. Platz (G)",
+      "en": "Stille in Bewegung\nItem Kunst, Ulm · 2nd prize (G)"
+    },
+    {
+      "year": "2009",
+      "de": "Kunstetage\nFreiburg · bei B. Lafrenz (E)",
+      "en": "Kunstetage\nFreiburg · Bernd Lafrenz (S)"
     },
     {
       "year": "2006",
-      "de": "· „Zeit im Blick“, Titelbild PH Freiburg",
-      "en": "“Zeit im Blick”, cover image, PH Freiburg"
+      "de": "Zeit im Blick\nTitelbild, PH Freiburg",
+      "en": "Zeit im Blick\nCover image, PH Freiburg"
     },
     {
       "year": "1998–2005",
-      "de": "Kunst-Ansichten Nördlingen mit R. Köhler (G)\r\n· Werkschau Augsburg (G) \r\n· Sparkasse & Volksbank Nördlingen (G)",
-      "en": "Kunst-Ansichten Nördlingen · degree show Augsburg · Sparkasse & Volksbank Nördlingen"
+      "de": "Kunst-Ansichten\nNördlingen · mit R. Köhler (G)",
+      "en": "Kunst-Ansichten\nNördlingen · with R. Köhler (G)"
     },
     {
-      "year": "· · ·",
-      "de": "Einzelausstellung (E)/Gruppenausstellung (G)",
-      "en": "Solo exhibition (S) / Group exhibition (G)"
+      "year": "1998–2005",
+      "de": "Werkschau\nAugsburg (G)",
+      "en": "Degree show\nAugsburg (G)"
+    },
+    {
+      "year": "1998–2005",
+      "de": "Sparkasse & Volksbank\nNördlingen (G)",
+      "en": "Sparkasse & Volksbank\nNördlingen (G)"
     }
   ],
   "path": [

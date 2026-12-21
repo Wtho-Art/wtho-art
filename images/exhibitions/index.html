@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ausstellungsimpressionen · WTHO.ART</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 Outfit,system-ui,sans-serif; color:#161412; max-width:1100px; margin:auto; padding:24px 5% 60px; }
+    nav { display:flex; align-items:center; gap:4px; }
+    a { color:inherit; margin-right:auto; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    button { font:inherit; color:inherit; cursor:pointer; padding:8px; background:white; border:0; }
+    button[aria-pressed=true] { color:white; background:#161412; }
+    h1 { font:500 clamp(1.6rem,6.6vw,3.4rem)/1.2 "Cormorant Garamond",Georgia,serif; margin:3rem 0 1rem; overflow-wrap:anywhere; }
+    p { border-left:2px solid #ae4737; padding-left:1rem; color:#5c574f; font-size:.9375rem; }
+    .gallery-main { background:#f6f3ee; overflow:hidden; margin:2rem 0 1rem; }
+    .gallery-main img { display:block; width:100%; height:58vh; object-fit:contain; }
+    #thumbs { display:flex; flex-wrap:wrap; gap:8px; }
+    #thumbs button { padding:0; }
+    #thumbs img { display:block; width:64px; height:54px; object-fit:cover; }
+    .on { outline:1px solid #ae4737; outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <nav><a href="/#impressions">← Ausstellungen</a><button>DE</button><button>EN</button></nav>
+  <h1>Ausstellungsimpressionen</h1>
+  <p>Vorschau mit Atelierfotos aus Freiburg. Hier folgen später die Fotos der Ausstellungen.</p>
+  <div class="gallery-main"><img id="mainImg" alt="Atelier Freiburg"></div>
+  <div id="thumbs"></div>
+  <script src="/js/content.js"></script>
+  <script>
+    const buttons = document.querySelectorAll("nav button");
+    let language = "de";
+    try { language = localStorage.getItem("wtho-lang") || "de"; } catch {}
+    function translate(lang) {
+      const en = lang === "en";
+      document.documentElement.lang = lang;
+      buttons.forEach(b => b.setAttribute("aria-pressed", b.textContent.toLowerCase() === lang));
+      document.querySelector("a").textContent = en ? "← Exhibitions" : "← Ausstellungen";
+      document.querySelector("h1").textContent = en ? "Exhibition impressions" : "Ausstellungsimpressionen";
+      document.title = document.querySelector("h1").textContent + " · WTHO.ART";
+      document.querySelector("p").textContent = en
+        ? "Preview with photos from the Freiburg studio. Exhibition photographs will follow."
+        : "Vorschau mit Atelierfotos aus Freiburg. Hier folgen später die Fotos der Ausstellungen.";
+      document.querySelector("#mainImg").alt = en ? "Freiburg studio" : "Atelier Freiburg";
+    }
+    buttons.forEach(b => b.onclick = () => {
+      language = b.textContent.toLowerCase();
+      translate(language);
+      try { localStorage.setItem("wtho-lang", language); } catch {}
+    });
+    translate(language);
+    WthoContent.load("/data/").then(({site}) => {
+      const photos = site.places.find(p => p.id === "atelier").images.map(file => "../atelier/" + file);
+      document.getElementById("mainImg").src = photos[0];
+      photos.forEach((src,i) => {
+        const button = document.createElement("button");
+        const img = new Image();
+        img.src = src;
+        img.alt = (i+1) + " / " + photos.length;
+        button.append(img);
+        document.getElementById("thumbs").append(button);
+      });
+      WthoContent.bindGallery(photos);
+    });
+  </script>
+</body>
+</html>
