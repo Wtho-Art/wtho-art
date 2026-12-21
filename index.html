@@ -112,6 +112,10 @@
     nav.desk { display: none; align-items: center; gap: 2rem; }
     nav.desk a { color: var(--muted); font-size: .875rem; }
     header.site :is(nav.desk, .mobile-nav) a:is(:hover, :focus-visible) { color: var(--rupture); }
+    .head-inner a.nav-downloads { display:inline-flex; align-items:center; gap:.3rem; min-height:2.75rem; margin-left:auto; color:var(--muted); font-size:.8125rem; }
+    .nav-downloads span { color:var(--rupture); font-size:1rem; }
+    .head-inner a.nav-downloads:is(:hover,:focus-visible) { color:var(--rupture); }
+    @media (max-width: 380px) { .head-inner { gap:.375rem; padding-inline:.75rem; } }
     .lang { display: inline-flex; gap: 2px; border: 1px solid var(--border); padding: 4px; }
     .lang button {
       height: 2rem; min-width: 2.5rem; border: 0; background: transparent; color: var(--muted);
@@ -285,7 +289,7 @@
     }
     @media (min-width: 900px) {
       nav.desk { display:flex; gap:clamp(1rem, 2.2vw, 2rem); white-space:nowrap; }
-      .burger, header.site.open .mobile-nav { display:none; }
+      .burger, header.site.open .mobile-nav, .head-inner > a.nav-downloads { display:none; }
     }
     @media (min-width: 1024px) {
       .works { grid-template-columns: 1fr 1fr 1fr; }
@@ -317,12 +321,14 @@
         <a href="#ausstellungen" data-i="navExhibitions">Ausstellungen</a>
         <a href="#resonanzen" data-i="navResonances">Resonanzen</a>
         <a href="#kontakt" data-i="navContact">Kontakt</a>
+        <a class="nav-downloads" href="#downloads"><span aria-hidden="true">↓</span> Downloads</a>
         <template data-newsletter-paused><a href="#newsletter" data-i="navNewsletter">Newsletter</a></template>
         <div class="lang" role="group" aria-label="Sprache">
           <button type="button" data-lang="de" class="on">DE</button>
           <button type="button" data-lang="en">EN</button>
         </div>
       </nav>
+      <a class="nav-downloads" href="#downloads"><span aria-hidden="true">↓</span> Downloads</a>
       <button class="burger" id="burger" aria-label="Menu">☰</button>
     </div>
     <div class="mobile-nav wrap">
@@ -795,7 +801,7 @@
     const header = document.getElementById("header");
     const burger = document.getElementById("burger");
     burger.addEventListener("click", () => header.classList.toggle("open"));
-    header.querySelectorAll(".mobile-nav a").forEach((a) => a.addEventListener("click", () => header.classList.remove("open")));
+    header.querySelectorAll(".mobile-nav a, .head-inner > .nav-downloads").forEach((a) => a.addEventListener("click", () => header.classList.remove("open")));
     window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 12), { passive: true });
     window.addEventListener("resize", syncArtworkHeights, { passive: true });
 
