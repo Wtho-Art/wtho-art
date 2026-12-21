@@ -5,14 +5,16 @@
   var MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
   var COPY = {
     de: {
-      text: "Diese Website verwendet Google Analytics, um zu verstehen, wie sie genutzt wird. Das Analyse-Cookie wird erst gesetzt, wenn Sie zustimmen.",
+      title: "Ihre Cookie-Einstellungen",
+      text: "Darf ich Google Analytics verwenden, um zu verstehen, wie diese Website genutzt wird? Analyse-Cookies werden erst mit Ihrer Zustimmung gesetzt.",
       privacy: "Datenschutz",
       accept: "Akzeptieren",
       decline: "Ablehnen",
       settings: "Cookie-Einstellungen"
     },
     en: {
-      text: "This site uses Google Analytics to understand how it is used. The analytics cookie is set only after you agree.",
+      title: "Your cookie settings",
+      text: "May I use Google Analytics to understand how this website is used? Analytics cookies are set only with your permission.",
       privacy: "Privacy",
       accept: "Accept",
       decline: "Decline",
@@ -119,6 +121,7 @@
     var accept = document.getElementById("wtho-consent-accept");
     var decline = document.getElementById("wtho-consent-decline");
     var settings = document.getElementById("wtho-consent-settings");
+    document.getElementById("wtho-consent-title").textContent = text.title;
     if (node) node.textContent = text.text;
     if (privacy) privacy.textContent = text.privacy;
     if (accept) accept.textContent = text.accept;
@@ -127,28 +130,20 @@
     if (bar) bar.lang = lang();
   }
 
-  function syncPad() {
-    if (!bar || bar.hidden) {
-      document.body.style.paddingBottom = "";
-      return;
+  function setOpen(open) {
+    if (open) {
+      applyCopy();
+      bar.showModal();
+    } else {
+      bar.close();
     }
-    document.body.style.paddingBottom = bar.offsetHeight + "px";
-  }
-
-  function setOpen(open, focusAccept) {
-    if (!bar) return;
-    bar.hidden = !open;
-    var settings = document.getElementById("wtho-consent-settings");
-    if (settings) settings.hidden = open;
-    syncPad();
-    if (open && focusAccept && acceptBtn) acceptBtn.focus();
   }
 
   function ensureSettingsLink() {
     var existing = document.getElementById("wtho-consent-settings");
     if (existing) {
       existing.textContent = COPY[lang()].settings;
-      existing.hidden = bar && !bar.hidden;
+
       return;
     }
     var link = document.createElement("a");
@@ -157,7 +152,7 @@
     link.textContent = COPY[lang()].settings;
     link.addEventListener("click", function (event) {
       event.preventDefault();
-      setOpen(true, true);
+      setOpen(true);
     });
     var privacy = document.querySelector('footer a[href="/datenschutz/"], footer a[href$="/datenschutz/"]');
     if (privacy && privacy.parentElement) {
@@ -179,7 +174,7 @@
   }
 
   function choose(choice) {
-    if (!writeChoice(choice)) return;
+    writeChoice(choice);
     if (choice === "granted") loadGa();
     else denyGa();
     ensureSettingsLink();
@@ -189,43 +184,50 @@
   function inject() {
     var style = document.createElement("style");
     style.id = "wtho-consent-style";
-    style.textContent = [
-      "#wtho-consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;",
-      "  background: #fff; color: #161412; border-top: 1px solid #e4dfd6;",
-      "  font-family: Outfit, ui-sans-serif, system-ui, sans-serif; font-size: .875rem; line-height: 1.5; }",
-      "#wtho-consent[hidden] { display: none; }",
-      "#wtho-consent .wtho-consent-inner { max-width: 80rem; margin: 0 auto; padding: 1rem 1.25rem;",
-      "  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }",
-      "#wtho-consent-text { margin: 0; flex: 1 1 18rem; color: #5c574f; }",
-      "#wtho-consent-privacy { color: #161412; text-decoration: underline; text-underline-offset: .22em; }",
-      "#wtho-consent .wtho-consent-actions { display: flex; flex-wrap: wrap; gap: .5rem; }",
-      "#wtho-consent .wtho-consent-actions button { height: 2.75rem; min-width: 8.5rem; padding: 0 1.25rem;",
-      "  flex: 1 1 8.5rem; font: inherit; font-size: .875rem; letter-spacing: .04em; cursor: pointer;",
-      "  border: 1px solid #161412; background: #fff; color: #161412; }",
-      "#wtho-consent #wtho-consent-accept { background: #161412; color: #fff; }",
-      "#wtho-consent-settings { letter-spacing: normal; text-transform: none; white-space: nowrap; }",
-      "#wtho-consent-settings[hidden] { display: none; }",
-      "footer.wtho-consent-footer { position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;",
-      "  padding: 1rem 1.25rem; text-align: center; font-family: Outfit, ui-sans-serif, system-ui, sans-serif;",
-      "  font-size: .875rem; }",
-      "@media (max-width: 640px) { #wtho-consent .wtho-consent-actions { width: 100%; } }"
-    ].join("\n");
+    style.textContent = `
+      html:has(#wtho-consent[open]) { overflow: hidden; }
+      #wtho-consent {
+        position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+        width: min(29rem, calc(100% - 2rem)); max-width: none;
+        max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+        padding: clamp(1.25rem, 5vw, 2.25rem); overflow: auto; overscroll-behavior: contain;
+        background: #fcfaf6; color: #201c19; border: 0; border-top: 3px solid #b54432;
+        box-shadow: 0 18px 64px rgb(25 18 10 / .24);
+        font: 1rem/1.55 Outfit, system-ui, sans-serif; text-align: left;
+      }
+      #wtho-consent::backdrop { background: rgb(25 21 18 / .50); }
+      #wtho-consent .wtho-brand { color: #963524; letter-spacing: .24em; font-size: .75rem; font-weight: 500; }
+      #wtho-consent-title { margin: .85rem 0; font: 500 clamp(1.75rem, 6vw, 2.15rem)/1.1 "Cormorant Garamond", Georgia, serif; }
+      #wtho-consent-text { margin: 0 0 .6rem; color: #433d37; }
+      #wtho-consent-privacy { color: #963524; font-size: .9375rem; text-decoration: underline; text-underline-offset: .22em; }
+      #wtho-consent .wtho-consent-actions { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+      #wtho-consent button {
+        min-height: 3rem; padding: .65rem .25rem; border: 1px solid #39332e;
+        font: inherit; font-size: .9375rem; background: #39332e; color: white; cursor: pointer;
+      }
+      #wtho-consent button:hover { background: #963524; border-color: #963524; }
+      #wtho-consent :is(a,button):focus-visible { outline: 2px solid #b54432; outline-offset: 3px; }
+      @media (max-width: 22rem) {
+        #wtho-consent .wtho-consent-actions { grid-template-columns: 1fr; }
+      }
+      #wtho-consent-settings { letter-spacing: normal; text-transform: none; white-space: nowrap; }
+      footer.wtho-consent-footer { padding: 1rem; text-align: center; font: .875rem Outfit, system-ui, sans-serif; }
+    `;
     document.head.appendChild(style);
 
-    bar = document.createElement("div");
+    bar = document.createElement("dialog");
     bar.id = "wtho-consent";
-    bar.hidden = true;
-    bar.setAttribute("role", "dialog");
-    bar.setAttribute("aria-labelledby", "wtho-consent-text");
-    bar.innerHTML = [
-      '<div class="wtho-consent-inner">',
-      '<p id="wtho-consent-text"></p>',
-      '<a id="wtho-consent-privacy" href="/datenschutz/"></a>',
-      '<div class="wtho-consent-actions">',
-      '<button type="button" id="wtho-consent-accept"></button>',
-      '<button type="button" id="wtho-consent-decline"></button>',
-      "</div></div>"
-    ].join("");
+    bar.setAttribute("aria-labelledby", "wtho-consent-title");
+    bar.setAttribute("aria-describedby", "wtho-consent-text");
+    bar.innerHTML = `
+      <div class="wtho-brand">WTHO.ART</div>
+      <h2 tabindex="-1" autofocus id="wtho-consent-title"></h2>
+      <p id="wtho-consent-text"></p>
+      <a id="wtho-consent-privacy" href="/datenschutz/" target="_blank" rel="noopener"></a>
+      <div class="wtho-consent-actions">
+        <button type="button" id="wtho-consent-accept"></button>
+        <button type="button" id="wtho-consent-decline"></button>
+      </div>`;
     document.body.appendChild(bar);
     acceptBtn = document.getElementById("wtho-consent-accept");
     acceptBtn.addEventListener("click", function () { choose("granted"); });
@@ -235,13 +237,13 @@
 
   inject();
   var choice = readChoice();
+  ensureSettingsLink();
   if (choice === "granted") {
     loadGa();
-    ensureSettingsLink();
   } else if (choice === "denied") {
-    ensureSettingsLink();
-  } else {
-    setOpen(true, false);
+    denyGa();
+  } else if (!/^\/(datenschutz|impressum)(\/|$)/.test(location.pathname)) {
+    setOpen(true);
   }
 
   document.addEventListener("click", function (event) {
@@ -249,5 +251,5 @@
     if (!target || !target.closest || !target.closest("[data-lang]")) return;
     applyCopy();
   });
-  window.addEventListener("resize", syncPad);
+
 })();
