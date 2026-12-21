@@ -475,7 +475,7 @@
     "year": "2026",
     "size": "120 x 80 cm [VERKAUFT/SOLD] Privatsammlung Freiburg",
     "layout": "portrait",
-    "span": true,
+    "span": false,
     "hero": false,
     "images": [
       "focus-and-expansion.jpg",
