@@ -91,7 +91,7 @@
     const style = document.createElement("style");
     style.id = "wtho-gallery-swipe";
     style.textContent = [
-      ".gallery-main.is-swipeable { position: relative; cursor: grab; touch-action: pan-y; user-select: none; }",
+      ".gallery-main.is-swipeable { position: relative; cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }",
       ".gallery-main.is-dragging { cursor: grabbing; }",
       ".gallery-main > img.gallery-incoming {",
       "  position: absolute; top: 0; left: 0; width: 100%; height: 100%;",
@@ -260,7 +260,30 @@
       finish(targetIndex, delta);
     }
 
+    // Let the browser pan magnified images without changing the slide.
+    function cancelSwipe() {
+      if (pointerId === null) return;
+      pointerId = null;
+      axis = null;
+      clearMotion();
+    }
+
+    function syncZoom() {
+      const zoomed = window.visualViewport.scale > 1.01;
+      frame.style.touchAction = zoomed ? "auto" : "";
+      if (zoomed) cancelSwipe();
+    }
+    if (window.visualViewport) {
+      syncZoom();
+      window.visualViewport.addEventListener("resize", syncZoom);
+    }
+
     frame.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch" &&
+          (event.isPrimary === false || window.visualViewport?.scale > 1.01)) {
+        cancelSwipe();
+        return;
+      }
       if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       pointerId = event.pointerId;
@@ -308,7 +331,7 @@
     }
 
     frame.addEventListener("pointerup", endPointer);
-    frame.addEventListener("pointercancel", endPointer);
+    frame.addEventListener("pointercancel", cancelSwipe);
 
     if (thumbs) {
       thumbs.querySelectorAll("button").forEach((button, i) => {
