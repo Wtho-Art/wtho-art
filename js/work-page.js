@@ -16,7 +16,13 @@
     document.getElementById("metaYear").textContent = work.year;
     document.getElementById("metaMedium").textContent =
       work.medium[lang] + (work.size && work.size !== "—" ? " · " + work.size : "");
-    document.getElementById("statement").innerHTML = WthoContent.formatInline(work.statement[lang] || "");
+    let statement = work.statement[lang] || "";
+    if (Number.isFinite(work.priceEUR)) {
+      statement += "\n\n" + (lang === "en"
+        ? "Price " + work.priceEUR + "€ (incl. VAT / excl. shipping)"
+        : "Preis " + work.priceEUR + "€ (inkl. MwSt./ exkl. Versand)");
+    }
+    document.getElementById("statement").innerHTML = WthoContent.formatInline(statement);
     document.getElementById("mainImg").alt = work.title[lang];
     document.getElementById("inquire").href = home + "?work=" + work.id + "#kontakt";
     document.querySelectorAll("[data-lang]").forEach((b) => {
