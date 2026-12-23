@@ -27,6 +27,7 @@
   var acceptBtn = null;
 
   function lang() {
+    if (document.querySelector("link[hreflang=en]")) return document.documentElement.lang;
     try {
       return localStorage.getItem("wtho-lang") === "en" ? "en" : "de";
     } catch (error) {

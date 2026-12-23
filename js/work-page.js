@@ -3,8 +3,8 @@
 
   let site = null;
   let work = null;
-  let lang = "de";
-  try { lang = localStorage.getItem("wtho-lang") === "en" ? "en" : "de"; } catch (e) {}
+  const lang = document.documentElement.lang;
+  const home = lang === "en" ? "/en/" : "/";
 
   function apply() {
     if (!work || !site) return;
@@ -18,15 +18,14 @@
       work.medium[lang] + (work.size && work.size !== "—" ? " · " + work.size : "");
     document.getElementById("statement").innerHTML = WthoContent.formatInline(work.statement[lang] || "");
     document.getElementById("mainImg").alt = work.title[lang];
-    document.title = work.title[lang] + " — wtho.art";
-    document.getElementById("inquire").href = "/?work=" + work.id + "#kontakt";
+    document.getElementById("inquire").href = home + "?work=" + work.id + "#kontakt";
     document.querySelectorAll("[data-lang]").forEach((b) => {
       b.classList.toggle("on", b.getAttribute("data-lang") === lang);
     });
   }
 
   function renderGallery() {
-    const images = work.images && work.images.length ? work.images : [work.id + ".jpg"];
+    const images = (work.images && work.images.length ? work.images : [work.id + ".jpg"]).map(name => "/works/" + id + "/" + name);
     document.getElementById("mainImg").src = images[0];
     const thumbs = document.getElementById("thumbs");
     if (images.length > 1) {
@@ -38,15 +37,8 @@
     WthoContent.bindGallery(images);
   }
 
-  document.querySelectorAll("[data-lang]").forEach((b) => {
-    b.addEventListener("click", () => {
-      lang = b.getAttribute("data-lang");
-      try { localStorage.setItem("wtho-lang", lang); } catch (e) {}
-      apply();
-    });
-  });
 
-  WthoContent.load("../../data/").then((data) => {
+  WthoContent.load("/data/").then((data) => {
     site = data.site;
     WthoContent.installMarkup(site);
     work = data.works.find((w) => w.id === id);

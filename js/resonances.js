@@ -110,7 +110,7 @@ const sync = () => translate(document.documentElement.lang === "en" ? "en" : "de
 new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ["lang"] });
 sync();
 choices.forEach(button => button.addEventListener("click", () => {
-  document.querySelector('button[data-lang="' + button.dataset.choice + '"]').click();
+  translate(button.dataset.choice);
 }));
 trigger.addEventListener("click", () => {
   work.value = section ? "" : document.querySelector("#title").textContent;
@@ -119,6 +119,7 @@ trigger.addEventListener("click", () => {
 });
 close.onclick = () => dialog.close();
 dialog.onclose = () => {
+  sync();
   failure.hidden = true;
   form.reset();
   form.hidden = false;

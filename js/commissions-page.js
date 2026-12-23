@@ -1,7 +1,7 @@
 (function () {
   let site = null;
-  let lang = "de";
-  try { lang = localStorage.getItem("wtho-lang") === "en" ? "en" : "de"; } catch (e) {}
+  const lang = document.documentElement.lang;
+  const home = lang === "en" ? "/en/" : "/";
 
   function esc(value) {
     return String(value || "").replace(/[&<>"']/g, function (ch) {
@@ -28,14 +28,14 @@
     }
     let buttons = "";
     images.forEach(function (name, index) {
-      const src = esc(city.id + "/" + name);
+      const src = esc("/images/commissions/" + city.id + "/" + name);
       buttons += '<button type="button"' + (index === 0 ? ' class="on"' : "") + '><img src="' + src + '" alt="" /></button>';
     });
     const thumbsClass = images.length > 1 ? "thumbs show" : "thumbs";
     return (
       '<section class="layout city" id="' + esc(city.id) + '">' +
         "<div>" +
-          '<div class="gallery-main" tabindex="0"><img src="' + esc(city.id + "/" + images[0]) + '" alt="' + esc(title) + '" /></div>' +
+          '<div class="gallery-main" tabindex="0"><img src="' + esc("/images/commissions/" + city.id + "/" + images[0]) + '" alt="' + esc(title) + '" /></div>' +
           '<div class="' + thumbsClass + '">' + (images.length > 1 ? buttons : "") + "</div>" +
         "</div>" +
         "<div>" + heading + statement + "</div>" +
@@ -45,7 +45,7 @@
 
   function bindCity(section, city) {
     const images = (city.images || []).filter(Boolean).map(function (name) {
-      return city.id + "/" + name;
+      return "/images/commissions/" + city.id + "/" + name;
     });
     if (images.length < 2) return;
     WthoContent.bindGallery(images, {
@@ -64,7 +64,6 @@
     document.getElementById("kicker").textContent = lang === "en" ? "Commissions" : "Aufträge";
     document.querySelector('[data-i="back"]').textContent = lang === "en" ? "← Artist / studio" : "← Künstler/Atelier";
     document.getElementById("title").textContent = title;
-    document.title = title + " — wtho.art";
     const root = document.getElementById("cities");
     if (!view.cities.length) {
       root.innerHTML = '<p class="statement" id="empty">' + (lang === "en" ? "No city yet." : "Noch keine Stadt.") + "</p>";
@@ -80,15 +79,8 @@
     });
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      lang = button.getAttribute("data-lang");
-      try { localStorage.setItem("wtho-lang", lang); } catch (e) {}
-      apply();
-    });
-  });
 
-  WthoContent.load("../../data/").then(function (data) {
+  WthoContent.load("/data/").then(function (data) {
     site = data.site;
     WthoContent.installMarkup(site);
     apply();

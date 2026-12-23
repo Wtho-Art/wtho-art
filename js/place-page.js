@@ -3,8 +3,8 @@
 
   let place = null;
   let site = null;
-  let lang = "de";
-  try { lang = localStorage.getItem("wtho-lang") === "en" ? "en" : "de"; } catch (e) {}
+  const lang = document.documentElement.lang;
+  const home = lang === "en" ? "/en/" : "/";
 
   function apply() {
     if (!place) return;
@@ -15,14 +15,13 @@
     document.getElementById("title").textContent = place.title[lang];
     document.getElementById("statement").innerHTML = WthoContent.formatInline(place.text[lang] || "");
     document.getElementById("mainImg").alt = place.title[lang];
-    document.title = place.title[lang] + " — wtho.art";
     const visit = document.getElementById("inquireVisit");
     if (visit) {
       const show = place.id === "atelier";
       visit.hidden = !show;
       if (show) {
         visit.textContent = ui.inquireVisit || "Termin anfragen";
-        visit.href = "/?visit=atelier#kontakt";
+        visit.href = home + "?visit=atelier#kontakt";
       }
     }
     document.querySelectorAll("[data-lang]").forEach((button) => {
@@ -31,7 +30,7 @@
   }
 
   function renderGallery() {
-    const images = place.images && place.images.length ? place.images : [place.id + ".jpg"];
+    const images = (place.images && place.images.length ? place.images : [place.id + ".jpg"]).map(name => "/images/" + id + "/" + name);
     document.getElementById("mainImg").src = images[0];
     const thumbs = document.getElementById("thumbs");
     if (images.length > 1) {
@@ -43,15 +42,8 @@
     WthoContent.bindGallery(images);
   }
 
-  document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.addEventListener("click", () => {
-      lang = button.getAttribute("data-lang");
-      try { localStorage.setItem("wtho-lang", lang); } catch (e) {}
-      apply();
-    });
-  });
 
-  WthoContent.load("../../data/").then((data) => {
+  WthoContent.load("/data/").then((data) => {
     site = data.site;
     WthoContent.installMarkup(site);
     place = (data.site.places || []).find((item) => item.id === id);

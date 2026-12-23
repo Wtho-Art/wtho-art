@@ -66,7 +66,7 @@
 
   function workCover(work) {
     const file = (work.images && work.images[0]) || work.id + ".jpg";
-    return "works/" + work.id + "/" + file;
+    return "/works/" + work.id + "/" + file;
   }
 
   function heroWork(site, works) {
@@ -331,6 +331,19 @@
     markThumbs();
   }
 
+  // The URL determines the page language. Keep fragments and inquiry parameters.
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button[data-lang]");
+    if (!button || !document.querySelector("link[hreflang='en']")) return;
+    event.stopImmediatePropagation();
+    const next = button.dataset.lang;
+    if (next === document.documentElement.lang) return;
+    const target = new URL(location.href);
+    target.pathname = (next === "en" ? "/en" : "") + target.pathname.replace(/^\/en\//, "/");
+    try { localStorage.setItem("wtho-lang", next); } catch {}
+    location.assign(target);
+  }, true);
+
   global.WthoContent = {
     load: function (dataDir) {
       const base = dataDir.endsWith("/") ? dataDir : dataDir + "/";
@@ -338,7 +351,14 @@
         loadJson(base + "site.json"),
         loadJson(base + "works.json")
       ]).then(function (pair) {
-        return { site: pair[0], works: pair[1] };
+        const en = document.documentElement.lang === "en";
+        const works = pair[1].map(work => ({
+          ...work,
+          size: (work.size || "").replace("Verfügbar/Available", en ? "Available" : "Verfügbar")
+            .replace("[VERKAUFT/SOLD]", en ? "[SOLD]" : "[VERKAUFT]")
+            .replace("Privatsammlung", en ? "Private collection," : "Privatsammlung")
+        }));
+        return { site: pair[0], works };
       });
     },
     formatInline: formatInline,
