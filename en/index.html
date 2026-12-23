@@ -325,7 +325,7 @@
     a.about-photo.hide-mobile { display: none; }
     .about-portrait-mobile { margin-top: 2.5rem; }
     .hide-mobile { display: none; }
-    #ausstellungen, #impressions { scroll-margin-top: 6rem; }
+    #ausstellungen, #impressions, #international, .quote-link, .about-photo, #ex-archive { scroll-margin-top: 6rem; }
     #ausstellungen h2 { font-size: clamp(2.125rem, 5vw, 3rem); margin: 0 0 2rem; }
     .ex-year { display: grid; grid-template-columns: 19% 1fr; border-top: 1px solid var(--border); padding: 1.5rem 0; }
     .ex-year h3, .ex-year h4 { font: 500 1.25rem/1.28 var(--display); margin: 0; }
@@ -546,20 +546,20 @@
 <p class="muted" data-i="aboutP3">Multifaceted pictorial spaces are created through impasto application of paint, overpainting, textural distortions and delicate detailing. The painting process oscillates between powerful gestures and deliberate restraint, between densification and reduction.</p>
 <p class="muted" data-i="aboutP4">Weitz regards the canvas as a resonant space in which emotional processes, tensions and transformation become visible. It is not beauty alone, but the authenticity of expression that defines his artistic work.</p>
 <blockquote data-i="aboutQuote">It all starts with a feeling.</blockquote>
-<a class="quote-link" href="/en/images/portrait/" data-i="aboutQuoteLink">» Artist biography</a>
-<a class="quote-link" href="/en/images/atelier/" data-i="aboutAtelierLink">» Studio Insights &amp; Visits</a>
-<a class="quote-link" href="/en/images/commissions/" data-i="aboutCommissionsLink">» Commissions &amp; international projects</a>
-<a class="about-photo hide-desk" href="/en/images/portrait/">
+<a class="quote-link" href="/en/images/portrait/" id="link-portrait" data-i="aboutQuoteLink">» Artist biography</a>
+<a class="quote-link" href="/en/images/atelier/" id="link-atelier" data-i="aboutAtelierLink">» Studio Insights &amp; Visits</a>
+<a class="quote-link" href="/en/images/commissions/" id="link-commissions" data-i="aboutCommissionsLink">» Commissions &amp; international projects</a>
+<a class="about-photo hide-desk" href="/en/images/portrait/?from=photo">
 <img class="atelier about-portrait-mobile" src="/images/portrait/portrait.jpg" alt="Thorsten Weitz"/>
 </a>
 <h3 data-i="pathTitle">Artistic Career</h3>
 <ol class="ex-list" id="path"><li><span class="year">2026</span><p class="muted">Professional development, exhibitions and an international work placement in London.</p></li><li><span class="year">2024 - 2025</span><p class="muted">Artistic reorientation and the development of Synthetic Expressionism</p></li><li><span class="year">seit 2010</span><p class="muted">A deeper exploration of the Sweet Medicine philosophy as an influence on artistic approach.</p></li><li><span class="year">2009–2020</span><p class="muted">Art education and teaching.</p></li><li><span class="year">2008–2011</span><p class="muted">Training as a theatre education facilitator.</p></li><li><span class="year">2001–2007</span><p class="muted">Art studies, PH Freiburg (Klant/Brügel), state examination</p></li><li><span class="year">1997–1999</span><p class="muted">College of design &amp; communication, Augsburg</p></li><li><span class="year">1995</span><p class="muted">The start of his artistic career.</p></li></ol>
 </div>
 <div class="about-photos">
-<a class="about-photo hide-mobile" href="/en/images/portrait/">
+<a class="about-photo hide-mobile" href="/en/images/portrait/?from=photo">
 <img class="atelier" src="/images/portrait/portrait.jpg" alt="Thorsten Weitz"/>
 </a>
-<a class="about-photo" href="/en/images/atelier/">
+<a class="about-photo" href="/en/images/atelier/?from=photo">
 <img class="atelier" src="/images/atelier/atelier.jpg" alt="Freiburg studio — Thorsten Weitz"/>
 </a>
 </div>
@@ -596,7 +596,7 @@
 <summary><span>Show earlier exhibitions</span><small></small></summary>
 <div></div>
 </details>
-<a class="ex-link" id="impressions" href="/images/exhibitions/">» Exhibition impressions</a>
+<a class="ex-link" id="impressions" href="/images/exhibitions/?lang=en">» Exhibition impressions</a>
 <div id="international">
 <h2>International projects</h2>
 <div class="ex-year">
@@ -718,7 +718,7 @@
 </div>
 </div>
 </footer>
-<script src="/js/content.js?v=price3"></script>
+<script src="/js/content.js?v=nav4"></script>
 <script>
     let copy = { de: {}, en: {} };
     let works = [];
@@ -830,7 +830,14 @@
       archive.querySelector("div").innerHTML = older.map(yearBlock).join("");
       archive.querySelector("small").textContent = older.length
         ? [older.at(-1).split("–")[0],older[0].split("–").at(-1)].join(" – ") : "";
+      if (new URLSearchParams(location.search).get("archive") === "open" || location.hash === "#ex-archive") archive.open = true;
       archive.ontoggle = () => {
+        for (const link of document.querySelectorAll("#impressions, #international a")) {
+          const url = new URL(link.href);
+          if (archive.open) url.searchParams.set("archive", "open");
+          else url.searchParams.delete("archive");
+          link.href = url.href;
+        }
         archive.querySelector("span").textContent = archive.open
           ? (en ? "Hide earlier exhibitions" : "Frühere Ausstellungen ausblenden")
           : (en ? "Show earlier exhibitions" : "Frühere Ausstellungen anzeigen");
@@ -884,7 +891,7 @@
     function renderPlaceCounts() {
       if (!site || !site.places) return;
       site.places.forEach((place) => {
-        document.querySelectorAll('a.about-photo[href="/en/images/' + place.id + '/"]').forEach((link) => {
+        document.querySelectorAll('a.about-photo[href^="/en/images/' + place.id + '/"]').forEach((link) => {
           setCountBadge(link, imageCount(place));
         });
       });
@@ -925,17 +932,8 @@
       if (jumped) {
         window.history.replaceState({}, "", window.location.pathname + window.location.hash);
         document.getElementById("kontakt").scrollIntoView({ behavior: "smooth" });
-      } else if (location.hash.startsWith("#werk-")) {
-        const target = document.getElementById(location.hash.slice(1));
-        if (target?.matches("#works .work")) {
-          target.focus({ preventScroll: true });
-          const alignWork = () => target.scrollIntoView({ behavior: "instant", block: "start" });
-          alignWork();
-          const initialY = window.scrollY;
-          document.fonts.ready.then(() => {
-            if (document.activeElement === target && Math.abs(window.scrollY - initialY) < 2) alignWork();
-          });
-        }
+      } else {
+        WthoContent.restoreOverview();
       }
     }).catch((err) => {
       console.error(err);

@@ -367,7 +367,26 @@
     location.assign(target);
   }, true);
 
+  function restoreOverview() {
+    const key = location.hash.slice(1);
+    let target = document.getElementById(key);
+    if (key === "photo-portrait" || key === "photo-atelier") {
+      target = Array.from(document.querySelectorAll("a.about-photo")).find(link =>
+        link.pathname.endsWith("/" + key.slice(6) + "/") && link.getClientRects().length);
+    }
+    if (!target?.matches("#works .work, .about-photo, .quote-link, #international, #impressions, #downloads, #ex-archive, #resonanzen")) return;
+    if (target.tabIndex < 0) target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    const align = () => target.scrollIntoView({behavior: "instant", block: "start"});
+    align();
+    const initialY = window.scrollY;
+    document.fonts.ready.then(() => {
+      if (document.activeElement === target && Math.abs(window.scrollY - initialY) < 2) align();
+    });
+  }
+
   global.WthoContent = {
+    restoreOverview,
     load: function (dataDir) {
       const base = dataDir.endsWith("/") ? dataDir : dataDir + "/";
       return Promise.all([

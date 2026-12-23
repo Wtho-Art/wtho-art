@@ -35,10 +35,14 @@
     const buttons = document.querySelectorAll("nav button");
     let language = "de";
     try { language = localStorage.getItem("wtho-lang") || "de"; } catch {}
+    const params = new URLSearchParams(location.search);
+    if (["en", "de"].includes(params.get("lang"))) language = params.get("lang");
     function translate(lang) {
       const en = lang === "en";
       document.documentElement.lang = lang;
       buttons.forEach(b => b.setAttribute("aria-pressed", b.textContent.toLowerCase() === lang));
+      document.querySelector("nav a").href = (en ? "/en/" : "/") +
+        (params.get("archive") === "open" ? "?archive=open" : "") + "#impressions";
       document.querySelector("a").textContent = en ? "← Exhibitions" : "← Ausstellungen";
       document.querySelector("h1").textContent = en ? "Exhibition impressions" : "Ausstellungsimpressionen";
       document.title = document.querySelector("h1").textContent + " · WTHO.ART";

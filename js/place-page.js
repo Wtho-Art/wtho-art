@@ -10,6 +10,8 @@
     if (!place) return;
     const ui = (site && site.copy && site.copy[lang]) || {};
     document.documentElement.lang = lang;
+    const fromPhoto = new URLSearchParams(location.search).get("from") === "photo";
+    document.querySelector('[data-i="back"]').href = home + (fromPhoto ? "#photo-" : "#link-") + id;
     document.getElementById("kicker").textContent = lang === "en" ? "Studio" : "Atelier";
     document.querySelector('[data-i="back"]').textContent = lang === "en" ? "← Artist / studio" : "← Künstler/Atelier";
     document.getElementById("title").textContent = place.title[lang];

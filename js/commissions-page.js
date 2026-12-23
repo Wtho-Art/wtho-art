@@ -62,7 +62,13 @@
     document.documentElement.lang = lang;
     const title = view.title[lang] || view.title.de || "";
     document.getElementById("kicker").textContent = lang === "en" ? "Commissions" : "Aufträge";
-    document.querySelector('[data-i="back"]').textContent = lang === "en" ? "← Artist / studio" : "← Künstler/Atelier";
+    const back = document.querySelector('[data-i="back"]');
+    const london = location.hash === "#london";
+    const archive = new URLSearchParams(location.search).get("archive") === "open";
+    back.href = home + (london ? (archive ? "?archive=open" : "") + "#international" : "#link-commissions");
+    back.textContent = london
+      ? (lang === "en" ? "← International projects" : "← Internationale Projekte")
+      : (lang === "en" ? "← Artist / studio" : "← Künstler/Atelier");
     document.getElementById("title").textContent = title;
     const root = document.getElementById("cities");
     if (!view.cities.length) {
