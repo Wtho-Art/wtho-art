@@ -2,7 +2,8 @@
   {
     "id": "the-threshold",
     "year": "2026",
-    "size": "70 × 50 cm",
+    "size": "70 × 50 cm · Verfügbar/Available",
+    "priceEUR": 1400,
     "layout": "portrait",
     "span": false,
     "hero": false,
@@ -10,7 +11,6 @@
       "the-threshold.jpg",
       "the-threshold-2.jpg",
       "the-threshold-3.jpg",
-      "the-threshold-4.jpg",
       "the-threshold-5.jpg",
       "the-threshold-6.jpg"
     ],

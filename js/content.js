@@ -357,6 +357,9 @@
           size: (work.size || "").replace("Verfügbar/Available", en ? "Available" : "Verfügbar")
             .replace("[VERKAUFT/SOLD]", en ? "[SOLD]" : "[VERKAUFT]")
             .replace("Privatsammlung", en ? "Private collection," : "Privatsammlung")
+            + (Number.isFinite(work.priceEUR) ? " · " + work.priceEUR.toLocaleString(en ? "en-IE" : "de-DE", {
+              style: "currency", currency: "EUR", maximumFractionDigits: 0
+            }) : "")
         }));
         return { site: pair[0], works };
       });
