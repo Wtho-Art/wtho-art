@@ -38,3 +38,6 @@ body:has(#res-dialog[open]) { overflow: hidden; }
 #resonanzen figure { margin: 3rem auto 0; max-width: 38rem; border-top: 1px solid var(--border); padding-top: 2rem; overflow-wrap: anywhere; }
 #resonanzen blockquote { margin: 0; padding: 0; border: 0; font: italic 1.6rem/1.35 var(--display); white-space: pre-line; }
 #resonanzen figcaption { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
+#resonanzen .res-all { display:inline-block; margin-top:2rem; color:var(--muted); text-decoration:underline; text-underline-offset:.22em; }
+#resonanzen figcaption a { color:#a83e2d; text-underline-offset:.22em; }
+#resonanzen a:hover { color:#a83e2d; text-decoration:underline; }

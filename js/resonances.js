@@ -4,7 +4,8 @@ styles.href = "/js/resonances.css";
 document.head.append(styles);
 
 const section = document.querySelector("#resonanzen");
-if (section) {
+const allQuotes = section?.hasAttribute("data-all");
+if (section && !allQuotes) {
   section.innerHTML = `
     <p class="kicker" id="res-title" data-res="section"></p>
     <h2 data-res="opening"></h2>
@@ -52,6 +53,8 @@ document.body.append(dialog);
 
 const copy = {
   de: {
+    back: "← Zur Startseite", all: "» Alle Resonanzen lesen",
+    empty: "Hier erscheinen persönlich freigegebene Resonanzen.", unavailable: "Resonanzen konnten nicht geladen werden.",
     anon: "Anonym", section: "Resonanzen", opening: "Kunst endet nicht auf der Leinwand.",
     thought: "Sie lebt in dem weiter, was sie im Betrachter bewegt.",
     question: "Was löst meine Kunst in dir aus?", share: "Resonanz hinterlassen",
@@ -66,6 +69,8 @@ const copy = {
     thanks: "Vielen Dank für deine Resonanz.", missing: "Bitte fülle dieses Feld aus."
   },
   en: {
+    back: "← Back to homepage", all: "» Read all responses",
+    empty: "Personally approved responses will appear here.", unavailable: "Responses could not be loaded.",
     anon: "Anonymous", section: "Resonances", opening: "Art does not end on the canvas.",
     thought: "It lives on in what it stirs within the viewer.",
     question: "What does my art stir in you?", share: "Share your response",
@@ -181,9 +186,13 @@ form.addEventListener("submit", async event => {
 // Only manually approved excerpts belong in this public file.
 async function showQuotes() {
   const result = await fetch("/data/resonances.json");
-  if (!result.ok) return;
+  if (!result.ok) throw new Error("Resonances unavailable");
   const quotes = await result.json();
-  for (const quote of quotes) {
+  if (!quotes.length && allQuotes) appendNotice("empty");
+  const visible = allQuotes ? quotes : [
+    ...quotes.filter(q => q.featured), ...quotes.filter(q => !q.featured)
+  ].slice(0, 2);
+  for (const quote of visible) {
     const figure = document.createElement("figure");
     const excerpt = document.createElement("blockquote");
     excerpt.textContent = quote.text;
@@ -195,9 +204,34 @@ async function showQuotes() {
       author.textContent = copy[dialog.lang].anon;
     }
     caption.append(author);
-    if (quote.work) caption.append(" · " + quote.work);
+    if (quote.work) {
+      caption.append(" · ");
+      if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(quote.workId || "")) {
+        const link = document.createElement("a");
+        link.href = "/works/" + quote.workId + "/";
+        link.textContent = quote.work;
+        caption.append(link);
+      } else caption.append(quote.work);
+    }
     figure.append(excerpt, caption);
     section.append(figure);
   }
+  if (!allQuotes && quotes.length > 2) {
+    const more = document.createElement("a");
+    more.href = "/resonanzen/";
+    more.className = "res-all";
+    more.dataset.res = "all";
+    more.textContent = copy[dialog.lang].all;
+    section.append(more);
+  }
 }
-if (section) showQuotes().catch(console.warn);
+function appendNotice(key) {
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.dataset.res = key;
+  note.textContent = copy[dialog.lang][key];
+  section.append(note);
+}
+if (section) showQuotes().catch(() => {
+  if (allQuotes) appendNotice("unavailable");
+});
