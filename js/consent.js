@@ -212,6 +212,24 @@
         #wtho-consent .wtho-consent-actions { grid-template-columns: 1fr; }
       }
       #wtho-consent-settings { letter-spacing: normal; text-transform: none; white-space: nowrap; }
+      @media (max-width: 600px) {
+        footer > .foot:not(.wrap) {
+          padding-inline: 0.75rem;
+          font-size: min(.75rem, 3.6vw);
+          text-align: center;
+          white-space: nowrap;
+        }
+        footer > .foot:not(.wrap) > #wtho-consent-settings {
+          display: block;
+          width: fit-content;
+          margin-inline: auto !important;
+          margin-top: .35rem;
+          padding-block: .25rem;
+          font-size: .8125rem;
+          color: #0000b0;
+          text-decoration: underline;
+        }
+      }
       footer.wtho-consent-footer { padding: 1rem; text-align: center; font: .875rem Outfit, system-ui, sans-serif; }
     `;
     document.head.appendChild(style);
