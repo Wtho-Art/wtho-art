@@ -10,7 +10,9 @@
     if (!work || !site) return;
     const ui = site.copy[lang];
     document.documentElement.lang = lang;
-    document.querySelector('[data-i="back"]').textContent = ui.worksBack || "← " + (lang === "en" ? "Back to all works" : "Zurück zu allen Werken");
+    const back = document.querySelector('[data-i="back"]');
+    back.href = home + "#werk-" + work.id;
+    back.textContent = ui.worksBack || "← " + (lang === "en" ? "Back to all works" : "Zurück zu allen Werken");
     document.querySelector('[data-i="inquire"]').textContent = ui.inquire;
     document.getElementById("title").textContent = work.title[lang];
     document.getElementById("metaYear").textContent = work.year;
