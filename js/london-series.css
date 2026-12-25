@@ -24,3 +24,6 @@
 .london-series p { margin: 0 0 1rem; }
 .london-series .solo { max-width: 48rem; margin: auto; }
 .london-series summary .preview { width: 4.5rem; height: 3rem; object-fit: cover; }
+.london-series .key-line { margin: 1.5rem 0 1rem; text-wrap: pretty; }
+.london-series .kicker + .key-line { margin-top: 0; }
+.london-series .key-line strong { font-weight: 600; }
