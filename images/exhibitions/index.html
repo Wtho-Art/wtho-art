@@ -13,7 +13,7 @@
     a { color:inherit; margin-right:auto; text-decoration:none; }
     a:hover { text-decoration:underline; }
     button { font:inherit; color:inherit; cursor:pointer; padding:8px; background:white; border:0; }
-    button[aria-pressed=true] { color:white; background:#161412; }
+    nav button[aria-pressed=true] { color:white; background:#161412; }
     h1 { font:500 clamp(1.6rem,6.6vw,3.4rem)/1.2 "Cormorant Garamond",Georgia,serif; margin:3rem 0 1rem; overflow-wrap:anywhere; }
     p { border-left:2px solid #ae4737; padding-left:1rem; color:#5c574f; font-size:.9375rem; }
     .gallery-main { background:#f6f3ee; overflow:hidden; margin:2rem 0 1rem; }
@@ -27,8 +27,8 @@
 <body>
   <nav><a href="/#impressions">← Ausstellungen</a><button>DE</button><button>EN</button></nav>
   <h1>Ausstellungsimpressionen</h1>
-  <p>Vorschau mit Atelierfotos aus Freiburg. Hier folgen später die Fotos der Ausstellungen.</p>
-  <div class="gallery-main"><img id="mainImg" alt="Atelier Freiburg"></div>
+  <p aria-live="polite">ArtLounge · Iphofen bei Würzburg</p>
+  <div class="gallery-main"><img id="mainImg" src="iphofen-portrait.jpg" alt="Thorsten Weitz vor seinen Werken in Iphofen"></div>
   <div id="thumbs"></div>
   <script src="/js/content.js"></script>
   <script>
@@ -37,6 +37,25 @@
     try { language = localStorage.getItem("wtho-lang") || "de"; } catch {}
     const params = new URLSearchParams(location.search);
     if (["en", "de"].includes(params.get("lang"))) language = params.get("lang");
+    const photos = ["iphofen-portrait.jpg", "iphofen.jpg", "ausstellung.jpg", "iphofen-profil.jpg"];
+    const main = document.getElementById("mainImg");
+    const thumbs = document.getElementById("thumbs");
+    function caption() {
+      const en = language === "en";
+      const i = photos.indexOf(main.getAttribute("src").split("/").pop());
+      const labels = en
+        ? ["Thorsten Weitz with his paintings in Iphofen", "Three paintings on the sandstone wall at ArtLounge", "Thorsten Weitz beside framed works in Schwetzingen", "Thorsten Weitz in profile in front of his paintings in Iphofen"]
+        : ["Thorsten Weitz vor seinen Werken in Iphofen", "Drei Gemälde an der Sandsteinwand der ArtLounge", "Thorsten Weitz neben gerahmten Werken in Schwetzingen", "Thorsten Weitz im Profil vor seinen Werken in Iphofen"];
+      main.alt = labels[i];
+      document.querySelector("p").textContent = i === 2
+        ? (en ? "stand.punkte · Orangery, Schwetzingen Palace · 2026" : "stand.punkte · Orangerie Schloss Schwetzingen · 2026")
+        :
+        (en ? "ArtLounge · Iphofen near Würzburg" : "ArtLounge · Iphofen bei Würzburg");
+      thumbs.querySelectorAll("button").forEach((b,j) => {
+        b.setAttribute("aria-label", (j+1) + " / " + photos.length + " · " + labels[j]);
+        b.setAttribute("aria-pressed", i === j);
+      });
+    }
     function translate(lang) {
       const en = lang === "en";
       document.documentElement.lang = lang;
@@ -46,30 +65,24 @@
       document.querySelector("a").textContent = en ? "← Exhibitions" : "← Ausstellungen";
       document.querySelector("h1").textContent = en ? "Exhibition impressions" : "Ausstellungsimpressionen";
       document.title = document.querySelector("h1").textContent + " · WTHO.ART";
-      document.querySelector("p").textContent = en
-        ? "Preview with photos from the Freiburg studio. Exhibition photographs will follow."
-        : "Vorschau mit Atelierfotos aus Freiburg. Hier folgen später die Fotos der Ausstellungen.";
-      document.querySelector("#mainImg").alt = en ? "Freiburg studio" : "Atelier Freiburg";
+      caption();
     }
     buttons.forEach(b => b.onclick = () => {
       language = b.textContent.toLowerCase();
       translate(language);
       try { localStorage.setItem("wtho-lang", language); } catch {}
     });
-    translate(language);
-    WthoContent.load("/data/").then(({site}) => {
-      const photos = site.places.find(p => p.id === "atelier").images.map(file => "../atelier/" + file);
-      document.getElementById("mainImg").src = photos[0];
-      photos.forEach((src,i) => {
-        const button = document.createElement("button");
-        const img = new Image();
-        img.src = src;
-        img.alt = (i+1) + " / " + photos.length;
-        button.append(img);
-        document.getElementById("thumbs").append(button);
-      });
-      WthoContent.bindGallery(photos);
+    photos.forEach(src => {
+      const button = document.createElement("button");
+      const img = new Image();
+      img.src = src;
+      img.alt = "";
+      button.append(img);
+      thumbs.append(button);
     });
+    translate(language);
+    new MutationObserver(caption).observe(main, { attributes: true, attributeFilter: ["src"] });
+    WthoContent.bindGallery(photos);
   </script>
 </body>
 </html>
