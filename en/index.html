@@ -349,11 +349,10 @@
       border-left: 2px solid var(--rupture);
       font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem);
       font-weight: 500;
-      color: var(--fg);
+      color: var(--rupture);
       text-decoration: none;
     }
-    #impressions::first-letter { color: var(--rupture); }
-    #impressions:is(:hover, :focus-visible) { color: var(--rupture); text-decoration: underline; }
+    #impressions:is(:hover, :focus-visible) { text-decoration: underline; }
     #impressions:focus-visible { outline: none; text-decoration-thickness: 2px; }
     #impressions:focus:not(:focus-visible) { outline: none; }
     #international { margin-top: clamp(5rem, 7vw, 6rem); }
