@@ -343,7 +343,20 @@
     .ex-link { display: inline-block; margin-top: 1.25rem; }
     #ex-archive summary span, a.ex-link:hover, a.quote-link:hover { color: var(--rupture); }
     #ex-archive summary:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .22em; }
-    #international { margin-top: 4rem; }
+    #impressions {
+      margin-top: clamp(1.5rem, 3vw, 2.25rem);
+      padding: .65rem .9rem;
+      border-left: 2px solid var(--rupture);
+      font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem);
+      font-weight: 500;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    #impressions::first-letter { color: var(--rupture); }
+    #impressions:is(:hover, :focus-visible) { color: var(--rupture); text-decoration: underline; }
+    #impressions:focus-visible { outline: none; text-decoration-thickness: 2px; }
+    #impressions:focus:not(:focus-visible) { outline: none; }
+    #international { margin-top: clamp(5rem, 7vw, 6rem); }
     #international h2 { font-size: clamp(1.875rem,4vw,2.5rem); }
     #international a { margin-top: .75rem; }
     #ausstellungen { border-bottom: 1px solid var(--border); }
