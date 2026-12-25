@@ -376,7 +376,16 @@
     }
     if (!target?.matches("#works .work, .about-photo, .quote-link, #international, #impressions, #downloads, #ex-archive, #resonanzen")) return;
     if (target.tabIndex < 0) target.tabIndex = -1;
+    // Keep the return position in the tab order without framing the whole section.
     target.focus({preventScroll: true});
+    target.classList.add("overview-return");
+    function clearReturn() {
+      target.classList.remove("overview-return");
+      target.removeEventListener("blur", clearReturn);
+      target.removeEventListener("keydown", clearReturn);
+    }
+    target.addEventListener("blur", clearReturn);
+    target.addEventListener("keydown", clearReturn);
     const align = () => target.scrollIntoView({behavior: "instant", block: "start"});
     align();
     const initialY = window.scrollY;
