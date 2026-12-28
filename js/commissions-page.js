@@ -95,3 +95,29 @@
     document.getElementById("title").textContent = "Could not load page";
   });
 })();
+
+(function () {
+  const work = document.getElementById("the-dance-of-expansion");
+  if (!work) return;
+  work.addEventListener("toggle", function () {
+    if (!work.open) return;
+    const frame = work.querySelector(".gallery-main");
+    const main = frame.querySelector("img");
+    const thumbs = work.querySelector(".thumbs");
+    const buttons = Array.from(thumbs.querySelectorAll("button"));
+    const images = buttons.map(button => button.querySelector("img").src);
+    new MutationObserver(function () {
+      buttons.forEach(function (button, index) {
+        const selected = main.src === images[index];
+        button.setAttribute("aria-pressed", String(selected));
+        if (selected) main.alt = button.getAttribute("aria-label");
+      });
+    }).observe(main, { attributes: true, attributeFilter: ["src"] });
+    WthoContent.bindGallery(images, { frame, main, thumbs, keys: "local" });
+  }, { once: true });
+  function reveal() {
+    if (location.hash === "#" + work.id) work.open = true;
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+})();

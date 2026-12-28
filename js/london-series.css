@@ -27,3 +27,10 @@
 .london-series .key-line { margin: 1.5rem 0 1rem; text-wrap: pretty; }
 .london-series .kicker + .key-line { margin-top: 0; }
 .london-series .key-line strong { font-weight: 600; }
+.london-series .work-gallery { min-width: 0; }
+.london-series .thumbs img { object-fit: cover; }
+.london-series .directions summary { font: 500 1rem/1.5 var(--sans); }
+.london-series .directions[open] > summary::after { content: "−"; }
+.london-series .directions:not([open]) > summary::after { content: "+"; }
+#the-dance-of-expansion:target { scroll-margin-top: 5rem; }
+.london-series .work-gallery .gallery-main { max-height: 76svh; }
