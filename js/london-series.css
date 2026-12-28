@@ -34,3 +34,5 @@
 .london-series .directions:not([open]) > summary::after { content: "+"; }
 #the-dance-of-expansion:target { scroll-margin-top: 5rem; }
 .london-series .work-gallery .gallery-main { max-height: 76svh; }
+.london-series .work-gallery .thumbs { gap: clamp(.25rem, 1.5vw, .75rem); }
+.london-series .work-gallery .thumbs button { flex: 1 1 0; min-width: 0; max-width: 4.5rem; height: auto; aspect-ratio: 1; }
