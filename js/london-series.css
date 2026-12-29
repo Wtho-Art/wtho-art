@@ -36,3 +36,25 @@
 .london-series .work-gallery .gallery-main { max-height: 76svh; }
 .london-series .work-gallery .thumbs { gap: clamp(.25rem, 1.5vw, .75rem); }
 .london-series .work-gallery .thumbs button { flex: 1 1 0; min-width: 0; max-width: 4.5rem; height: auto; aspect-ratio: 1; }
+
+#london-film { margin-top: clamp(2.5rem,5vw,4rem); scroll-margin-top: 1rem; }
+.film-entry {
+  display: grid; grid-template-columns: clamp(5rem,24vw,8rem) 1fr;
+  gap: clamp(1rem,3vw,2rem); align-items: center; position: relative; padding: 1rem 0;
+}
+.film-entry + .film-entry { border-top: 1px solid var(--border); }
+.film-entry img { display: block; width: 100%; height: auto; }
+.film-entry h2 { font-size: clamp(1.35rem,3vw,2rem); line-height: 1.15; }
+.film-entry p { max-width: 36rem; margin: .5rem 0; font-size: .9375rem; color: var(--muted); }
+.film-play { display: inline-flex; align-items: center; gap: .55rem; color: #983d32; font-size: .9375rem; }
+.film-play::before { content: ""; border: .34rem solid transparent; border-left: .55rem solid currentColor; border-right: 0; }
+.film-play::after { content: ""; position: absolute; inset: 0; }
+.film-play:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .22em; }
+.film-entry dialog { padding: 0; border: 0; background: transparent; overflow: visible; }
+.film-entry dialog::backdrop { background: rgb(16 14 13 / 88%); }
+.film-entry video { display: block; width: min(91vw, 56svh, 32rem); height: auto; aspect-ratio: 4 / 5; }
+.film-entry button {
+  position: absolute; bottom: 100%; right: 0; width: 44px; height: 44px; padding: 0;
+  background: transparent; color: white; font: 1.9rem/1 var(--sans); border: none; cursor: pointer;
+}
+body:has(.film-entry dialog[open]) { overflow: hidden; }

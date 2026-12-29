@@ -126,3 +126,27 @@
   window.addEventListener("hashchange", reveal);
   reveal();
 })();
+
+(function () {
+  document.querySelectorAll(".film-entry").forEach(entry => {
+    const dialog = entry.querySelector("dialog");
+    if (!dialog?.showModal) return;
+    const player = dialog.querySelector("video");
+    const link = entry.querySelector(".film-play");
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      player.play().catch(() => { /* Native controls allow manual playback. */ });
+    });
+    dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      player.pause();
+      player.currentTime = 0;
+    });
+  });
+})();
