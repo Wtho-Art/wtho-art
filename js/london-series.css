@@ -58,3 +58,5 @@
   background: transparent; color: white; font: 1.9rem/1 var(--sans); border: none; cursor: pointer;
 }
 body:has(.film-entry dialog[open]) { overflow: hidden; }
+
+.film-credit { display: block; color: var(--muted); font-size: .8125rem; margin-top: .25rem; }
