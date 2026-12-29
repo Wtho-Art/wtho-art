@@ -374,7 +374,7 @@
       target = Array.from(document.querySelectorAll("a.about-photo")).find(link =>
         link.pathname.endsWith("/" + key.slice(6) + "/") && link.getClientRects().length);
     }
-    if (!target?.matches("#works .work, .about-photo, .quote-link, #international, #impressions, #downloads, #ex-archive, #resonanzen")) return;
+    if (!target?.matches("#works .work, #london-preview, .about-photo, .quote-link, #international, #impressions, #downloads, #ex-archive, #resonanzen")) return;
     if (target.tabIndex < 0) target.tabIndex = -1;
     // Keep the return position in the tab order without framing the whole section.
     target.focus({preventScroll: true});
@@ -390,7 +390,9 @@
     align();
     const initialY = window.scrollY;
     document.fonts.ready.then(() => {
-      if (document.activeElement === target && Math.abs(window.scrollY - initialY) < 2) align();
+      const nearAnchor = target.id === "london-preview" &&
+        Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 80;
+      if (document.activeElement === target && (nearAnchor || Math.abs(window.scrollY - initialY) < 2)) align();
     });
   }
 

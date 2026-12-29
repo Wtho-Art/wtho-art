@@ -64,11 +64,16 @@
     document.getElementById("kicker").textContent = lang === "en" ? "Commissions" : "Aufträge";
     const back = document.querySelector('[data-i="back"]');
     const london = location.hash === "#london";
-    const archive = new URLSearchParams(location.search).get("archive") === "open";
+    const params = new URLSearchParams(location.search);
+    const archive = params.get("archive") === "open";
     back.href = home + (london ? (archive ? "?archive=open" : "") + "#international" : "#link-commissions");
     back.textContent = london
       ? (lang === "en" ? "← International projects" : "← Internationale Projekte")
       : (lang === "en" ? "← Artist / studio" : "← Künstler/Atelier");
+    if (params.get("from") === "works") {
+      back.href = home + "#london-preview";
+      back.textContent = lang === "en" ? "← Back to works" : "← Zurück zu den Werken";
+    }
     document.getElementById("title").textContent = title;
     const root = document.getElementById("cities");
     if (!view.cities.length) {
