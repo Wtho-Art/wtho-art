@@ -319,7 +319,8 @@
     a.quote-link { display: block; margin: var(--profile-gap) 0 0 1.25rem; }
     a.quote-link, a.ex-link { font-family: var(--sans); font-size: 1rem; font-weight: 400; line-height: 1.55; color: var(--muted); text-decoration: underline; text-underline-offset: .22em; }
     a.quote-link + a.quote-link { margin-top: .75rem; }
-    a.footer-credit { text-decoration: underline; text-underline-offset: .22em; }
+    .footer-credit { font-size: .75rem; align-self: baseline; }
+    .footer-credit a { text-decoration: underline; text-underline-offset: .22em; }
     .atelier { width: 100%; min-height: 20rem; object-fit: cover; }
     a.about-photo { display: block; position: relative; }
     a.about-photo.hide-mobile { display: none; }
@@ -727,7 +728,7 @@
 <a href="/datenschutz/" data-i="navPrivacy">Privacy</a>
 <a href="/impressum/" data-i="navImprint">Imprint</a>
 <span data-i="footerRights">All works © Thorsten Weitz</span>
-<a class="footer-credit" href="https://taimur.top" target="_blank" rel="noreferrer" data-i="footerCredit">Designed with love by Taimur</a>
+<span class="footer-credit"><span data-i="footerCredit">Design by WTHO.ART · With great support from</span> <a href="https://taimur.top" target="_blank" rel="noreferrer">Taimur</a></span>
 </div>
 </div>
 </footer>
