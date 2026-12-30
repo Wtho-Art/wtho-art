@@ -60,3 +60,6 @@
 body:has(.film-entry dialog[open]) { overflow: hidden; }
 
 .film-credit { display: block; color: var(--muted); font-size: .8125rem; margin-top: .25rem; }
+
+#before-colour img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+#before-colour video { width: min(91vw, 42svh, 26rem); aspect-ratio: 9 / 16; }
