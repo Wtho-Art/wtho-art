@@ -63,14 +63,17 @@
     const title = view.title[lang] || view.title.de || "";
     document.getElementById("kicker").textContent = lang === "en" ? "Commissions" : "Aufträge";
     const back = document.querySelector('[data-i="back"]');
-    const london = location.hash === "#london";
     const params = new URLSearchParams(location.search);
+    const london = location.hash === "#london" || params.get("from") === "projects";
     const archive = params.get("archive") === "open";
     back.href = home + (london ? (archive ? "?archive=open" : "") + "#international" : "#link-commissions");
     back.textContent = london
-      ? (lang === "en" ? "← International projects" : "← Internationale Projekte")
+      ? (lang === "en" ? "← Back to projects" : "← Zurück zu den Projekten")
       : (lang === "en" ? "← Artist / studio" : "← Künstler/Atelier");
-    if (params.get("from") === "works") {
+    if (params.get("from") === "home") {
+      back.href = home;
+      back.textContent = lang === "en" ? "← Back to homepage" : "← Zurück zur Startseite";
+    } else if (params.get("from") === "works") {
       back.href = home + "#london-preview";
       back.textContent = lang === "en" ? "← Back to works" : "← Zurück zu den Werken";
     }

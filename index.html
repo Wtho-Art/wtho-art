@@ -247,6 +247,8 @@
     .head-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; height: 4.5rem; }
     .brand { display: flex; align-items: center; gap: .75rem; letter-spacing: .28em; text-transform: uppercase; font-size: .875rem; font-weight: 500; }
     .brand .tick { width: 1px; height: 1.5rem; background: var(--rupture); }
+    .hero-project { color: inherit; text-decoration: underline; text-decoration-color: var(--rupture); text-underline-offset: .24em; }
+    .hero-project:is(:hover, :focus-visible) { color: var(--rupture); }
     nav.desk { display: none; align-items: center; gap: 2rem; }
     nav.desk a { color: var(--muted); font-size: .875rem; }
     header.site :is(nav.desk, .mobile-nav) a:is(:hover, :focus-visible) { color: var(--rupture); }
@@ -296,7 +298,7 @@
     .muted { color: var(--muted); }
     .works { display: grid; grid-template-columns: 1fr; gap: 1.5rem 1.5rem; margin-top: 3.5rem; }
     html:has(#london-preview:target) { scroll-behavior: auto; }
-    #london-preview { display: grid; align-items: center; gap: clamp(1.75rem, 5vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); scroll-margin-top: 6rem; }
+    #london-preview { display: grid; align-items: center; gap: clamp(1.75rem, 5vw, 5rem); scroll-margin-top: 6rem; }
     @media (min-width: 768px) {
       #london-preview { grid-template-columns: 1.15fr 1fr; }
     }
@@ -307,7 +309,7 @@
     #london-preview .quote { border-left: 1px solid var(--rupture); padding-left: 1rem; margin: 1.5rem 0; line-height: 1.28; }
     #london-preview .ex-link { color: var(--rupture); }
     #london-preview a:hover { text-decoration: underline; text-underline-offset: .22em; }
-    #more-works { margin-top: 2rem; border-block: 1px solid var(--border); scroll-margin-top: 6rem; }
+    #more-works { margin-top: 2rem; border-top: 1px solid var(--border); scroll-margin-top: 6rem; }
     #more-works summary { display: flex; align-items: center; gap: .75rem; padding: 1.1rem 0; cursor: pointer; list-style: none; color: var(--rupture); }
     #more-works summary::-webkit-details-marker { display: none; }
     #more-works summary::before { content: "+"; font-size: 1.25rem; }
@@ -350,7 +352,7 @@
     .hide-mobile { display: none; }
     .overview-return:focus { outline: none; }
     #ausstellungen, #impressions, #international, .quote-link, .about-photo, #ex-archive { scroll-margin-top: 6rem; }
-    #ausstellungen h2 { font-size: clamp(2.125rem, 5vw, 3rem); margin: 0 0 2rem; }
+    #international h2, #ausstellungen h2 { font-size: clamp(2.125rem, 5vw, 3rem); margin: 0 0 2rem; }
     .ex-year { display: grid; grid-template-columns: 19% 1fr; border-top: 1px solid var(--border); padding: 1.5rem 0; }
     .ex-year h3, .ex-year h4 { font: 500 1.25rem/1.28 var(--display); margin: 0; }
     .ex-year h3 { font-size: 1.3125rem; }
@@ -379,9 +381,15 @@
     #impressions:is(:hover, :focus-visible) { text-decoration: underline; }
     #impressions:focus-visible { outline: none; text-decoration-thickness: 2px; }
     #impressions:focus:not(:focus-visible) { outline: none; }
-    #international { margin-top: clamp(5rem, 7vw, 6rem); }
-    #international h2 { font-size: clamp(1.875rem,4vw,2.5rem); }
-    #international a { margin-top: .75rem; }
+    #international .section { padding-block: clamp(3rem, 5vw, 4.5rem); }
+    @media (max-width: 700px) {
+      #international .section { padding-top: 1.5rem; }
+      #international h2 { margin-bottom: 1rem; }
+      #london-preview { gap: 1.25rem; }
+      #london-preview h3 { margin: .625rem 0; }
+      #london-preview .quote { margin: 1rem 0; }
+      #london-preview .ex-link { margin-top: .25rem; }
+    }
     #ausstellungen { border-bottom: 1px solid var(--border); }
     @media (max-width: 700px) {
       .ex-year, .ex-year article { display: block; }
@@ -488,6 +496,7 @@
 <a class="brand" href="#top"><span class="tick"></span><span>wtho.art</span></a>
 <nav class="desk" aria-label="Primary">
 <a href="#werke" data-i="navWorks">Werke</a>
+<a class="nav-projects" href="#international">Projekte</a>
 <a href="#atelier" data-i="navAbout">Künstler/Atelier</a>
 <a href="#ausstellungen" data-i="navExhibitions">Ausstellungen</a>
 <a href="#resonanzen" data-i="navResonances">Resonanzen</a>
@@ -503,6 +512,7 @@
 </div>
 <div class="mobile-nav wrap">
 <a href="#werke" data-i="navWorks">Werke</a>
+<a class="nav-projects" href="#international">Projekte</a>
 <a href="#atelier" data-i="navAbout">Künstler/Atelier</a>
 <a href="#ausstellungen" data-i="navExhibitions">Ausstellungen</a>
 <a href="#resonanzen" data-i="navResonances">Resonanzen</a>
@@ -578,8 +588,13 @@
 </div>
 </details>
 </div>
+</div>
+</section>
+<section class="band" id="international" aria-labelledby="projects-heading">
+<div class="wrap section">
+<h2 id="projects-heading">Projekte</h2>
 <article id="london-preview" aria-labelledby="london-name">
-<a href="/images/commissions/?from=works#the-dance-of-expansion">
+<a href="/images/commissions/?from=projects#the-dance-of-expansion">
 <img src="/images/commissions/london/dance-of-expansion-full.jpg" width="1750" height="1293" loading="lazy" alt="Orange und Magenta über grünblauen Linien"/>
 <span class="caption">The Dance of Expansion · III / IV</span>
 </a>
@@ -588,7 +603,7 @@
 <h3 id="london-name">Unconditional Love</h3>
 <p class="muted">Vier großformatige Ölgemälde für eine private Auftragsarbeit in London.</p>
 <p class="quote">Liebe verbindet Gegensätze, ohne sie aufzulösen.</p>
-<a class="ex-link" href="/images/commissions/?from=works#london">» Das London-Projekt entdecken</a>
+<a class="ex-link" href="/images/commissions/#london">» Das London-Projekt entdecken</a>
 </div>
 </article>
 </div>
@@ -654,18 +669,6 @@
 <div></div>
 </details>
 <a class="ex-link" id="impressions" href="/images/exhibitions/">» Ausstellungsimpressionen</a>
-<div id="international">
-<h2></h2>
-<div class="ex-year">
-<h3>2026</h3>
-<article>
-<div><h4>London Commission &amp; Residency</h4>
-<p></p><a class="ex-link" href="/images/commissions/#london"></a>
-</div>
-<small></small>
-</article>
-</div>
-</div>
 </div>
 </section>
 <section class="wrap section" id="resonanzen" aria-labelledby="res-title"></section>
@@ -900,23 +903,18 @@
         ? [older.at(-1).split("–")[0],older[0].split("–").at(-1)].join(" – ") : "";
       if (new URLSearchParams(location.search).get("archive") === "open" || location.hash === "#ex-archive") archive.open = true;
       archive.ontoggle = () => {
-        for (const link of document.querySelectorAll("#impressions, #international a")) {
-          const url = new URL(link.href);
-          if (archive.open) url.searchParams.set("archive", "open");
-          else url.searchParams.delete("archive");
-          link.href = url.href;
-        }
+        const link = document.getElementById("impressions");
+        const url = new URL(link.href);
+        if (archive.open) url.searchParams.set("archive", "open");
+        else url.searchParams.delete("archive");
+        link.href = url.href;
         archive.querySelector("span").textContent = archive.open
           ? (en ? "Hide earlier exhibitions" : "Frühere Ausstellungen ausblenden")
           : (en ? "Show earlier exhibitions" : "Frühere Ausstellungen anzeigen");
       };
       archive.ontoggle();
       document.getElementById("impressions").textContent = en ? "» Exhibition impressions" : "» Ausstellungsimpressionen";
-      const project = document.getElementById("international");
-      project.querySelector("h2").textContent = en ? "International projects" : "Internationale Projekte";
-      project.querySelector("p").textContent = en ? "London · November and December 2026" : "London · November und Dezember 2026";
-      project.querySelector("small").textContent = en ? "Private commission" : "Private Auftragsarbeit";
-      project.querySelector("a").textContent = en ? "» View London project" : "» Zum London-Projekt";
+
     }
 
     function renderPath() {
@@ -968,6 +966,15 @@
     const _applyLang = applyLang;
     applyLang = function () {
       _applyLang();
+      const lead = document.querySelector('[data-i="heroLead"]');
+      const end = lead.querySelector(".para");
+      if (end && /^LONDON\b/i.test(lead.textContent.trim())) {
+        const link = document.createElement("a");
+        link.href = "/images/commissions/?from=home";
+        link.className = "hero-project";
+        while (lead.firstChild !== end) link.append(lead.firstChild);
+        lead.prepend(link);
+      }
       renderHero();
       renderPlaceCounts();
     };
