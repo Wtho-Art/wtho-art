@@ -104,9 +104,8 @@
   });
 })();
 
-(function () {
-  const work = document.getElementById("the-dance-of-expansion");
-  if (!work) return;
+document.querySelectorAll(".london-series .work-gallery").forEach(gallery => {
+  const work = gallery.closest("details");
   work.addEventListener("toggle", function () {
     if (!work.open) return;
     const frame = work.querySelector(".gallery-main");
@@ -128,7 +127,7 @@
   }
   window.addEventListener("hashchange", reveal);
   reveal();
-})();
+});
 
 (function () {
   document.querySelectorAll(".film-entry").forEach(entry => {
