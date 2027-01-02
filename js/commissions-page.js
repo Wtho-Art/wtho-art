@@ -104,6 +104,18 @@
   });
 })();
 
+document.querySelectorAll(".london-series details > summary").forEach(summary => {
+  summary.addEventListener("click", () => {
+    const panel = summary.parentElement;
+    if (panel.open || !window.matchMedia("(max-width: 899px)").matches) return;
+
+    // Wait for the browser to close the previous painting and lay out the new one.
+    requestAnimationFrame(() => {
+      if (panel.open) summary.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  });
+});
+
 document.querySelectorAll(".london-series .work-gallery").forEach(gallery => {
   const work = gallery.closest("details");
   work.addEventListener("toggle", function () {
